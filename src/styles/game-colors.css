@@ -1,0 +1,73 @@
+h1 {
+    color: #2f3e86;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+h2 {
+    color: #0086bb;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+p {
+    color: #2f3e86;
+    font-size: 16px;
+    line-height: 1.5;
+    font-family: Arial, sans-serif;
+}
+
+button {
+    background-color: #b4c997;
+    color: #005249;
+    border: 2px solid #005249;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 20px;
+    font-family: Arial, sans-serif;
+    margin: 4px 2px;
+    cursor: pointer;
+    border-radius: 4px;
+}
+
+/* STATUS COLORS */
+/*
+   SET1 = #f9633b /orange
+   SET2 = #0086bb /teal
+   SET3 = #6b8f3a /yellow green
+
+   SELE = #ffbf00 /gold
+   HINT = #005249 /dk green 
+   BUTT = #b4c997 /lt green
+   UNDO = #8cacd3 /lt blue
+   LOCK = #2f3e86 /dk blue
+   BKGR = #f4f9ff /white
+   BLNK = #ede5d5 /vanilla
+*/  
+
+/* TABLE */
+table {
+    border-collapse: separate; 
+    border-spacing: 5px;
+    background-color: #ffffff;
+    empty-cells: show;
+    padding: 5px;
+    margin: 0 auto;
+}
+tr {
+    height: 20px;
+    background-color: #005249;
+}
+td {
+    width: 50px;
+    height: 50px;
+    border: 2px solid #ccc;
+    text-align: center;
+    vertical-align: middle;
+    cursor: pointer;
+    color: #0086bb;
+    background-color: #f4f9ff;
+    font-weight: bold;
+    font-family: sans-serif;
+}
+td:hover { background-color: #ede5d5; }
