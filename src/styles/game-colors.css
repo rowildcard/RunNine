@@ -16,9 +16,9 @@ p {
 }
 
 button {
-    background-color: #b4c997;
+    background-color: #d7f0b4;
     color: #005249;
-    border: 2px solid #005249;
+    border: 4px solid #005249;
     padding: 10px 20px;
     text-align: center;
     text-decoration: none;
@@ -27,7 +27,7 @@ button {
     font-family: Arial, sans-serif;
     margin: 4px 2px;
     cursor: pointer;
-    border-radius: 4px;
+    border-radius: 12px;
 }
 
 /* STATUS COLORS */
