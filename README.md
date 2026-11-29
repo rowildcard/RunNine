@@ -65,6 +65,8 @@ I drew up web app designs not long after and started the project many different 
    4. Set the git `user.name` and `user.email`.
       - `git config --global user.name "ROWildcard"`
       - `git config --global user.email "hackysack181@yahoo.com"`
+   5. Log into gh and follow instructions. 
+      - `gh auth login`
    5. Navigate to the folder where you want to save the project.
    6. Clone the repo using GitHub CLI.
       - You are now on the `main` branch.
