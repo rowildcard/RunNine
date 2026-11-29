@@ -7,17 +7,72 @@
     <link rel="stylesheet" href="./src/styles/game-colors.css">
 </head>
 <body>
-    <!-- This is a comment -->
     <h1>\ \ \ . . Run Nine . . / / /</h1>
+
     <div class="container">
         <button class="start" id="start-button" onclick="window.location.replace('file:///Users/rhondaoglesby/Documents/Projects%20-%20SW/RunNine/src/pages/game/game-board.html')">
             Start Game
         </button>
     </div>
+    <br>
+    <hr>
+    <!-- DIFFICULTY RADIO BUTTONS -->
     <div>
-        <button class="other" id="other-button" onclick="window.location.replace('file:///Users/rhondaoglesby/Documents/Projects%20-%20SW/RunNine/src/pages/game/game-board.html')">
-        Other Button
-        </button>
+        <h2>Difficulty Level</h2>
+        <form>
+            <input type="radio" id="easy" name="difficulty-group" value="0" onclick="">
+            <label for="easy">Easy</label><br>
+
+            <input type="radio" id="normal" name="difficulty-group" value="1" onclick="" checked>
+            <label for="normal">Normal <em>(default)</em></label><br>
+
+            <input type="radio" id="hard" name="difficulty-group" value="2" onclick="">
+            <label for="hard">Hard</label>
+        </form>
     </div>
-    <script  src="./src/app.js"></script>
+    <br>
+    <hr>
+    <!-- SETTING OPTIONS ----------->
+    <div>
+        <h2>Setting Options</h2>
+            <h3>Hints are xxx</h3>
+                <label class="switch">
+                    <input type="checkbox" role="switch" aria-label="Toggle setting" checked>
+                    <span class="slider"></span>
+                </label>
+            <h3>Shuffles</h3>
+                <form>
+                    <input type="radio" id="easy" name="shuffle-group" value="0" onclick="">
+                    <label for="easy">3 shuffles max</label><br>
+
+                    <input type="radio" id="normal" name="shuffle-group" value="1" onclick="" checked>
+                    <label for="normal">2 shuffles max <em>(default)</em></label><br>
+
+                    <input type="radio" id="hard" name="shuffle-group" value="2" onclick="">
+                    <label for="hard">0 shuffles</label>
+                </form>
+            <h3>Slides</h3>
+                <form>
+                    <input type="radio" id="easy" name="slide-group" value="0" onclick="">
+                    <label for="easy">3 slides max</label><br>
+
+                    <input type="radio" id="normal" name="slide-group" value="1" onclick="" checked>
+                    <label for="normal">2 slides max <em>(default)</em></label><br>
+
+                    <input type="radio" id="hard" name="slide-group" value="2" onclick="">
+                    <label for="hard">0 slides</label>
+                </form>
+            <h3>Timer</h3>
+            <h3>Undos</h3>
+                <form>
+                    <input type="radio" id="easy" name="undo-group" value="0" onclick="">
+                    <label for="easy">3 undos max</label><br>
+
+                    <input type="radio" id="normal" name="undo-group" value="1" onclick="" checked>
+                    <label for="normal">2 undos max <em>(default)</em></label><br>
+
+                    <input type="radio" id="hard" name="undo-group" value="2" onclick="">
+                    <label for="hard">0 undos</label>
+                </form>
+    </div>
 </body>

@@ -1,22 +1,20 @@
-h1 {
-    color: #2f3e86;
-    font-family: Arial, sans-serif;
-    text-align: center;
-}
-h2 {
-    color: #0086bb;
-    font-family: Arial, sans-serif;
-    text-align: center;
-}
-p {
+/* GAME COLORS */
+/*
+   #f9633b /orange
+   #0086bb /teal
+   #6b8f3a /yellow green
+   #ffbf00 /gold
+   #005249 /dk green 
+   #b4c997 /lt green
+   #8cacd3 /lt blue
+   #2f3e86 /dk blue
+   #f4f9ff /white
+   #ede5d5 /vanilla
+*/ 
+body {
     color: #2f3e86;
     font-size: 16px;
-    line-height: 1.5;
     font-family: Arial, sans-serif;
-}
-.container {
-  display: flex;
-  justify-content: center; /* Centers horizontally */
 }
 button.start {
     background-color: #d7f0b4;
@@ -31,6 +29,7 @@ button.start {
     margin: 4px 2px;
     cursor: pointer;
     border-radius: 12px;
+    font-weight: bold;
 }
 button.start:hover {
     background-color: #6b8f3a;
@@ -54,23 +53,84 @@ button.other {
     cursor: pointer;
     border-radius: 12px;
 }
+.container {
+  display: flex;
+  justify-content: center; /* Centers horizontally */
+}
+em {
+    color:#6b8f3a;
+    font-family:'Times New Roman', Times, serif;
+    font-size: 18px;
+}
+form {
+    font-size: 18px;
+    line-height: 2;
+    padding-left: 30px;
+}
+h1 {
+    color: #2f3e86;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+h2 {
+    color: #0086bb;
+    font-family: Arial, sans-serif;
+}
+p {
+    color: #2f3e86;
+    font-size: 16px;
+    line-height: 1.5;
+    font-family: Arial, sans-serif;
+}
+/* TOGGLE ------------------------- */
+.switch {
+    position: relative;
+    display: inline-block;
+    height: 28px;
+}
+/* - Hide the default HTML checkbox */
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+/* - The track */
+.slider {
+    position: absolute;
+    cursor: pointer;
+    inset: 0;
+    background-color: #ede5d5;
+    border-radius: 34px;
+    height: 24px;
+    width: 50px;
+    transition: 0.3s;
+}
+/* - The sliding knob */
+.slider::before {
+    position: absolute;
+    content: "";
+    height: 16px;
+    width: 16px;
+    left: 6px;
+    bottom: 4px;
+    background-color: #f4f9ff;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+/* - Checked (ON) state */
+input:checked + .slider {
+    background-color: #8cacd3;
+}
+input:checked + .slider::before {
+    transform: translateX(22px);
+}
+/* - Accessibility focus outline */
+input:focus-visible + .slider {
+    outline: 2px solid #005fcc;
+    outline-offset: 2px;
+}
 
-/* STATUS COLORS */
-/*
-   SET1 = #f9633b /orange
-   SET2 = #0086bb /teal
-   SET3 = #6b8f3a /yellow green
-
-   SELE = #ffbf00 /gold
-   HINT = #005249 /dk green 
-   BUTT = #b4c997 /lt green
-   UNDO = #8cacd3 /lt blue
-   LOCK = #2f3e86 /dk blue
-   BKGR = #f4f9ff /white
-   BLNK = #ede5d5 /vanilla
-*/  
-
-/* TABLE */
+/* TABLE --------------------------- */
 table {
     border-collapse: separate; 
     border-spacing: 5px;
