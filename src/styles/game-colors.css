@@ -14,8 +14,11 @@ p {
     line-height: 1.5;
     font-family: Arial, sans-serif;
 }
-
-button {
+.container {
+  display: flex;
+  justify-content: center; /* Centers horizontally */
+}
+button.start {
     background-color: #d7f0b4;
     color: #005249;
     border: 4px solid #005249;
@@ -24,6 +27,28 @@ button {
     text-decoration: none;
     display: inline-block;
     font-size: 20px;
+    font-family: Arial, sans-serif;
+    margin: 4px 2px;
+    cursor: pointer;
+    border-radius: 12px;
+}
+button.start:hover {
+    background-color: #6b8f3a;
+    color: #ffffff;
+}
+button.start:active {
+    background-color: #d7f0b4;
+    color: #005249;
+}
+button.other {
+    background-color: #ffffff;
+    color: #005249;
+    border: 4px solid #005249;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
     font-family: Arial, sans-serif;
     margin: 4px 2px;
     cursor: pointer;
