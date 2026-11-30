@@ -2,14 +2,6 @@ const table = document.getElementById("table-container");
 const size = 10;
 const fragment = document.createDocumentFragment();
 
-// // Dynamic color settings
-// const colorSets = ["#00838f", "#f9633b", "#6b8f3a"]; // teal, orange, green
-// const colorOfTile = "#f4f9ff";   // white
-// const colorOfBlank = "#ded5c3";  // vanilla
-// const colorOfHint = "#8cacd3";     // light blue
-// const colorOfLocked = "#2f3e86";   // dark blue
-// const colorOfSelected = "#ffbf00"; // gold
-
 // --------------------
 // 1.1 Build a table
 // --------------------
