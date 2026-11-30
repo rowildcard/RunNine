@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Build Table</title>
-    
     <!-- Until this web site is hosted, these path references are relative to the file being editted. 
          This file is in the /RunNine/src/pages/game folder.
          From here, to get to the style sheet:
@@ -15,10 +14,47 @@
   
 </head>
 <body>
-    <!-- This is a comment -->
-    <h1> Run Nine </h1>
+    <span style="display: block; color: #2f3e86; font-family: sans-serif; font-weight: bold; font-size: 32px; text-align: center;">Run Nine</span>
+    <!-- This table contains a row of buttons above the game board. -->
+    <div class="container">
+        <table class="buttons">
+            <tr class="buttons">
+                <td class="buttons-hint">&nbsp;&nbsp;Hints<br>
+                    <label class="switch">
+                        <input type="checkbox" role="switch" aria-label="Toggle setting" checked>
+                        <span class="slider"></span>
+                    </label>
+                </td>
+                <td class="buttons">
+                    <button class="other" id="shuffle-button" onclick="window.location.replace('file:///Users/rhondaoglesby/Documents/Projects%20-%20SW/RunNine/src/pages/game/game-board.html')">
+                        Shuffle
+                    </button>
+                </td>
+                <td class="buttons">
+                    <button class="other" id="slide-button" onclick="window.location.replace('file:///Users/rhondaoglesby/Documents/Projects%20-%20SW/RunNine/src/pages/game/game-board.html')">
+                    Slide
+                     </button>
+                </td>
+                <td class="buttons">
+                    <button class="other" id="undo-button" onclick="window.location.replace('file:///Users/rhondaoglesby/Documents/Projects%20-%20SW/RunNine/src/pages/game/game-board.html')">
+                     Undo
+                    </button>
+                </td>
+                <td class="buttons">
+                    <button class="other" id="clear-button" onclick="window.location.replace('file:///Users/rhondaoglesby/Documents/Projects%20-%20SW/RunNine/src/pages/game/game-board.html')">
+                     Clear
+                     </button>
+                </td>
+                <td class="buttons">
+                    <button class="quit" id="quit-button" onclick="window.location.replace('file:///Users/rhondaoglesby/Documents/Projects%20-%20SW/RunNine/src/pages/game/game-board.html')">
+                    QUIT?
+                    </button>
+                </td>
+            </tr>
+        </table>
+    </div>
     <div>
-        <table  id="table-container">
+        <table class="board" id="table-container">
         </table>
     </div>
     <script src="game-board.js"></script>
