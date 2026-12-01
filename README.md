@@ -1,21 +1,21 @@
 # Run Nine
-This is a simple, raw **web game** I'm calling Run Nine. 
+This is a simple solitaire **web game** I'm calling Run Nine. 
 
 ## Description
-This is a game that came pre-installed on a long, long-ago Windows machine I owned. I loved the game. 
+A single player must arrange 9 sequences on the board before running out of moves. 
+The sequences come from 81 tiles in 3 different colors numbered 1 to 9. 
+The game board has 10 rows with 9 slots. This creates 9 empty slots on the board that the player uses to rearrange the tiles. 
 
 ### The Game
-The goal is to arrange 81 tiles into 9 sequences from 1 to 9. 
-The game board is 10 rows with 9 slots. This creates 9 empty slots on the board that the player uses to rearrange the tiles. 
 
-TBD
+TODO in README
 - Insert game sample images.
 - Rules
 - Scoring
 - Profiles
 
 ### Development Story
-After OS updates and new Window machines, the game disappeared. I had no idea what it was called but I tried, fruitlessly, to find a version of it. 
+There was a game that came preinstalled on an old windows machine that I loved. It disappeared on subsequent machines. I tried to find some version of the game but I didn't even know what it was called. 
 
 I drew up web app designs not long after and started the project many different times in Windows and iOS. After so many false starts I needed to know what _roadblocks_ were keeping me from finishing and _exactly_ what I wanted this project to accomplish.
 
@@ -33,9 +33,14 @@ I drew up web app designs not long after and started the project many different 
 
 # Getting Started
 
-## Dependencies
+## Dev Environment
 - macOS Tahoe 26.6.2
+- Visual Studio Code 1.148.0
 - Javascript
+- CSS
+- HTML5
+
+## Dependencies
 - gh version 2.106.0 (2026-11-25)
   - [GitHub CLI](https://github.com/cli/cli/releases/tag/v2.106.0)
 - Homebrew 7.0.17
@@ -96,46 +101,5 @@ rowildcard
 leatherwing
 
 ## Version History
-0.0
+0.0 11-28-2026
 in Development
-
-# RunNine
-web game
-
-1. in Browser: 
-   1. Install VS Code
-2. in GitHub: 
-   1. Create a repo with a README and .gitignore. 
-3. in iTERM on the ~ path (optional):
-   1. install myzsh
-      1. www.ohmyzsh.sh
-   2. Pick a theme
-      1. [Themes](https://github.com/ohmyzsh/ohmyzsh/wiki/Themes)
-   3. Edit the .ohmyzsh file with your chosen theme
-      1. vim .ohmyzsh
-      2. :i <enter>
-      3. use arrow keys to navigate down to ZSH_THEME to change theme
-      4. :wq // to quit and save the file
-   4. restart iTERM
-   5. install brew
-      1. www.brew.sh
-   6. install gh
-      1. [GitHub CLI](https://cli.github.com/)
-   7. set user.name and user.email —globally
-      1. `git config --global user.name "ROWildcard"`
-      2. `g`it config --global user.email "hackysack181@yahoo.com"
-   8. Navigate to the folder where you want to save the project.
-   9. Clone the repo using gh cli
-      - You are now on your main branch
-      - This is an empty repo with just a README and .gitignore file
-
-When you're ready to contribute code to the repo:
-1. in iTERM on the project path:
-   1. create a branch and check it out
-      > git branch -b branchname
-2. in VS Code:
-      1. >File >Open folder and select the repo folder
-         - Your folder tree will appear. There should be a README and .gitignore
-      2. Tap the Source Control button
-         - You should see a message, "*Enter to commit to "branchname"
-         - 
