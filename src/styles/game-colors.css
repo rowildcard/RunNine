@@ -21,54 +21,8 @@ body {
     font-size: 16px;
     font-family: Arial, sans-serif;
 }
-button.start {
-    background-color: #d7f0b4;
-    color: #005249;
-    border: 4px solid #005249;
-    padding: 10px 20px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 20px;
-    font-family: Arial, sans-serif;
-    margin: 4px 2px;
-    cursor: pointer;
-    border-radius: 12px;
-    font-weight: bold;
-}
-button.start:hover {
-    background-color: #6b8f3a;
-    color: #f4f9ff;
-}
-button.start:active {
-    background-color: #d7f0b4;
-    color: #005249;
-}
-button.quit {
-    background-color: #f5b9a9;
-    color: #82351f;
-    border: 2px solid #82351f;
-    padding: 10px 10px;
-    text-align: center;
-    text-decoration: none;
-    display: inline-block;
-    font-size: 14px;
-    font-family: Arial, sans-serif;
-    margin: 4px 2px;
-    cursor: pointer;
-    border-radius: 12px;
-    font-weight: bold;
-    width: 90px;
-}
-button.quit:hover {
-    background-color: #f9633b;
-    color: #f4f9ff;
-}
-button.quit:active {
-    background-color: #f5b9a9;
-    color: #82351f;
-}
-button.other {
+/* Standard BUTTONS --------------- */
+.button {
     background-color: #bad5f7;
     color: #2f3e86;
     border: 2px solid #2f3e86;
@@ -84,13 +38,88 @@ button.other {
     font-weight: bold;
     width: 90px;
 }
-button.other:hover {
+.button:hover {
     background-color: #4d7fbd;
     color: #f4f9ff;
 }
-button.other:active {
+.button:active {
     background-color: #bad5f7;
     color: #2f3e86;
+}
+/* START Button modifier */
+.button--start {
+    background-color: #d7f0b4;
+    color: #005249;
+    border: 4px solid #005249;
+    font-size: 20px;
+    padding: 10px 10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-family: Arial, sans-serif;
+    margin: 4px 2px;
+    cursor: pointer;
+    border-radius: 12px;
+    font-weight: bold;
+    width: 160px;
+}
+.button--start:hover {
+    background-color: #6b8f3a;
+    color: #f4f9ff;
+}
+.button--start:active {
+    background-color: #d7f0b4;
+    color: #005249;
+}
+/* MOVE Button modifier */
+.button--move {
+    background-color: #bad5f7;
+    color: #2f3e86;
+    border: 2px solid #2f3e86;
+    padding: 10px 10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    margin: 0px 12px;
+    cursor: pointer;
+    border-radius: 12px;
+    font-weight: bold;
+    width: 60px;
+}
+.button--move:hover {
+    background-color: #4d7fbd;
+    color: #f4f9ff;
+}
+.button--move:active {
+    background-color: #bad5f7;
+    color: #2f3e86;
+}
+/* QUIT Button modifier */
+.button--quit {
+    background-color: #f5b9a9;
+    color: #82351f;
+    border: 2px solid #82351f;
+    padding: 10px 10px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    margin: 4px 2px;
+    cursor: pointer;
+    border-radius: 12px;
+    font-weight: bold;
+    width: 90px;
+}
+.button-quit:hover {
+    background-color: #f9633b;
+    color: #f4f9ff;
+}
+.button--quit:active {
+    background-color: #f5b9a9;
+    color: #82351f;
 }
 .container {
   display: flex;
@@ -120,6 +149,11 @@ p {
     font-size: 16px;
     line-height: 1.5;
     font-family: Arial, sans-serif;
+}
+.inline-group {
+  display: flex;
+  align-items: center; /* Vertically aligns the button with text/inputs */
+  gap: 8px;            /* Adds clean spacing between items */
 }
 /* TOGGLE ------------------------- */
 .switch {
@@ -168,8 +202,65 @@ input:focus-visible + .slider {
     outline: 2px solid #005fcc;
     outline-offset: 2px;
 }
+/* Standard TABLE ----------------------- */
+table {
+    border-collapse: separate; 
+    border-spacing: 5px;
+    background-color: #ffffff;
+    empty-cells: show;
+    padding: 5px;
+    margin: 0 auto;
+    vertical-align: middle;
+    display: inline;
+}
+tr {
+    height: 20px;
+    background-color: #005249;
+}
+td {
+    width: 50px;
+    height: 50px;
+    border: 2px solid #ccc;
+    text-align: center;
+    vertical-align: middle;
+    cursor: pointer;
+    color: #0086bb;
+    background-color: #f4f9ff;
+    font-weight: bold;
+    font-family: sans-serif;
+}
+td.bars:hover { background-color: #ede5d5; }
 
-/* TABLE of BUTTONS */
+/* TABLE GAME BOARD modifier */
+table.board {
+    border-collapse: separate; 
+    border-spacing: 5px;
+    background-color: #ffffff;
+    empty-cells: show;
+    padding: 5px;
+    margin: 0 auto;
+    vertical-align: middle;
+    display: inline-table;
+}
+table.board:tr {
+    height: 20px;
+    background-color: #005249;
+}
+table.board:td {
+    width: 50px;
+    height: 50px;
+    border: 2px solid #ccc;
+    text-align: center;
+    vertical-align: middle;
+    cursor: pointer;
+    color: #0086bb;
+    background-color: #f4f9ff;
+    font-weight: bold;
+    font-family: sans-serif;
+}
+td.bars:hover { background-color: #ede5d5; }
+
+/* TABLE BUTTONS modifier*/
 table.buttons {
     border-collapse: separate; 
     background-color: #ffffff;
@@ -200,30 +291,3 @@ td.buttons-hint {
     font-size: 14px;
     font-weight: bold;
 }
-
-/* TABLE for GAME BOARD */
-table {
-    border-collapse: separate; 
-    border-spacing: 5px;
-    background-color: #ffffff;
-    empty-cells: show;
-    padding: 5px;
-    margin: 0 auto;
-}
-tr {
-    height: 20px;
-    background-color: #005249;
-}
-td {
-    width: 50px;
-    height: 50px;
-    border: 2px solid #ccc;
-    text-align: center;
-    vertical-align: middle;
-    cursor: pointer;
-    color: #0086bb;
-    background-color: #f4f9ff;
-    font-weight: bold;
-    font-family: sans-serif;
-}
-td.bars:hover { background-color: #ede5d5; }
