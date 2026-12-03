@@ -13,12 +13,11 @@ const lockedIndex = 2;
 const selectedIndex = 0;
 
 const numSequencesInSet = 3;
-const numBlankTiles = 9;
 
 class Tile {
     constructor(color, value) {
-        color = color;
-        value = value;
+        this.color = color;
+        this.value = value;
     }
 }
 
@@ -47,33 +46,16 @@ function buildGameTiles() {
     for(let i = 0; i < setColors.length; i++) { // assign the tile color...
         for(let j = 0; j < numSequencesInSet; j++) { // ...for each set
             for(let x = 0; x < numColsOnBoard; x++) { // assign the tile value
-                let tileObj = new Tile(0, 0);
-                tileObj.color = setColors[i];
-                tileObj.value = x;
+                let tileObj = new Tile(setColors[i], x);
                 tiles.push(tileObj);
-                console.log(tileObj.color + " " + tileObj.value + " at index " + tileIndex);
                 tileIndex++;
             }
         }
     }
     for(let y = 0; y < numColsOnBoard; y++) { // add the blank tiles
-        let tileObj = new Tile(0, 0);
-        tileObj.color = blankTileColor;
-        tileObj.value = blankTileValue;
+        let tileObj = new Tile(blankTileColor, blankTileValue);
         tiles.push(tileObj);
-        console.log(tileObj.color + " " + tileObj.value + " at index " + tileIndex);
         tileIndex++;
-    }
-
-    console.log("number of tiles = " + tiles.length);
-    console.log("print tiles " + tiles);
-
-    console.log("Tile is " + tiles[0].color + " value = " + tiles[0].value);
-    console.log("Tile is " + tiles[1].color + " value = " + tiles[1].value);
-    console.log("Tile is " + tiles[2].color + " value = " + tiles[2].value);
-
-    for(let i = 0; i < tiles.length; i++) {
-        console.log("Tile is " + tiles[i].color + " with value = " + tiles[i].value);
     }
 
     // Build the game board with the tiles.
@@ -89,20 +71,20 @@ function buildGameBoard(tiles) {
 
     for (let r = 0; r < numRowsOnBoard; r++) {
         // Blank row between each row of cells
-        const tr = document.createElement("tr");
+        let tr = document.createElement("tr");
         fragment.appendChild(tr);
 
         for (let c = 0; c < numColsOnBoard; c++) {
-            const td = document.createElement("td");
+            let td = document.createElement("td");
             td.dataset.row = r;
             td.dataset.col = c;
             td.dataset.index = tilesIndex;
             td.textContent = tiles[tilesIndex].value;
-            td.color = tiles[tilesIndex].color;
+            td.style.color = tiles[tilesIndex].color;
             tr.appendChild(td);
+            tilesIndex++;
         }
         fragment.appendChild(tr);
-        tilesIndex++;
     }
     table.appendChild(fragment);
 
@@ -111,7 +93,7 @@ function buildGameBoard(tiles) {
         const cell = e.target.closest("td");
         if (!cell) return;
 
-        console.log(`Row: ${cell.dataset.row}, Col: ${cell.dataset.col}`);
+        console.log(`Row: ${cell.dataset.row}, Col: ${cell.dataset.col}, Index: ${cell.dataset.index}`);
     });
 }
 
