@@ -41,11 +41,19 @@ I drew up web app designs not long after and started the project many different 
 - HTML5
 
 ## Dependencies
+- Node.js 26.14.0 _(optional)_
+   - runs javascript outside of a browser
+   - nvm 11.21.3 
+      - Node.js version manager
 - gh version 2.106.0 (2026-11-25)
   - [GitHub CLI](https://github.com/cli/cli/releases/tag/v2.106.0)
+  - connects your GitHub account to VS Code
 - Homebrew 7.0.17
+   - OS package manager
 - ohmyz.sh master (87aa1a9)
+  - MacOS or Linux
   - $ omz version
+  - manages Z shell configurations
 - Browsers
   - Safari 26.6.2
   - Chrome 158.0.8127.37
@@ -65,15 +73,17 @@ I drew up web app designs not long after and started the project many different 
             _Use arrow keys to navigate down to ZSH_THEME to change theme._
          - `:wq` // to quit and save the file
       3. Restart iTERM.
-   2. If needed, install [Homebrew](https//brew.sh).
-   3. If needed, install the [GitHub CLI](https://cli.github.com/).
-   4. Set the git `user.name` and `user.email`.
+   2. Install [node.js](https://nodejs.org/en/download).
+      - Follow the instructions on the site. 
+   3. If needed, install [Homebrew](https//brew.sh).
+   4. If needed, install the [GitHub CLI](https://cli.github.com/).
+   5. Set the git `user.name` and `user.email`.
       - `git config --global user.name "ROWildcard"`
       - `git config --global user.email "hackysack181@yahoo.com"`
-   5. Log into gh and follow instructions. 
+   6. Log into gh and follow instructions. 
       - `gh auth login`
-   5. Navigate to the folder where you want to save the project.
-   6. Clone the repo using GitHub CLI.
+   7. Navigate to the folder where you want to save the project.
+   8. Clone the repo using GitHub CLI.
       - You are now on the `main` branch.
       - This is an empty repo with just a `README` and `.gitignore` file.
 
