@@ -31,6 +31,9 @@ I drew up web app designs not long after and started the project many different 
 3. Enjoy the development.
    - I am retired and, even though I enjoy development, I don't want to spend my time learning new tech. This may be a one off so I'm using the tools I'm familiar with. 
 
+# In Progress
+See the [Epics](https://github.com/rowildcard/RunNine/wiki) in progress. 
+
 # Getting Started
 
 ## Dev Environment
@@ -103,13 +106,10 @@ When you're ready to contribute code to the repo:
    - A file picker window should open.
 3. Navigate to the `RunNine` folder and select `index.html`.
 
-## Help
-TBD
-
 ## Authors
-rowildcard
-leatherwing
+- rowildcard
+- leatherwing
 
 ## Version History
 0.0 11-28-2026
-in Development
+in Development ([Epics](https://github.com/rowildcard/RunNine/wiki))
