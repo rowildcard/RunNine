@@ -88,13 +88,17 @@ body {
     font-weight: bold;
     width: 60px;
 }
-.button--move:hover {
+.button--move:hover:not(:disabled) {
     background-color: #4d7fbd;
     color: #f4f9ff;
 }
 .button--move:active {
     background-color: #bad5f7;
     color: #2f3e86;
+}
+.button--move:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
 }
 /* QUIT Button modifier */
 .button--quit {
