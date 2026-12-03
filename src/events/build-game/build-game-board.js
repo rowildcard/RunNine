@@ -41,13 +41,13 @@ function updateSettings() {
 //  - There are a total of 90 tiles in the game. 
 //  - 81 of them are colored and numbered, and 9 of them are blank.
 function buildGameTiles() {
-    let tileObj = new Tile(0, 0);
     let tiles = [];
     let tileIndex = 0;
 
     for(let i = 0; i < setColors.length; i++) { // assign the tile color...
         for(let j = 0; j < numSequencesInSet; j++) { // ...for each set
             for(let x = 0; x < numColsOnBoard; x++) { // assign the tile value
+                let tileObj = new Tile(0, 0);
                 tileObj.color = setColors[i];
                 tileObj.value = x;
                 tiles.push(tileObj);
@@ -57,6 +57,7 @@ function buildGameTiles() {
         }
     }
     for(let y = 0; y < numColsOnBoard; y++) { // add the blank tiles
+        let tileObj = new Tile(0, 0);
         tileObj.color = blankTileColor;
         tileObj.value = blankTileValue;
         tiles.push(tileObj);

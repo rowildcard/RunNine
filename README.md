@@ -41,10 +41,10 @@ I drew up web app designs not long after and started the project many different 
 - HTML5
 
 ## Dependencies
-- Node.js 26.14.0
+- Node.js 26.14.0 _(optional)_
    - runs javascript outside of a browser
-- nvm 11.21.3
-   - Node.js version manager
+   - nvm 11.21.3 
+      - Node.js version manager
 - gh version 2.106.0 (2026-11-25)
   - [GitHub CLI](https://github.com/cli/cli/releases/tag/v2.106.0)
   - connects your GitHub account to VS Code
