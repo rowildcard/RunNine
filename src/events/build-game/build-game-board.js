@@ -5,8 +5,9 @@ const numColsOnBoard = 9;    // also the number of blank tiles in the game
 const numRowsOnBoard = 10;
 
 const setColors = ["#f9633b", "#6b8f3a", "#0086bb"];
-const blankTileColor = "#ede5d5";
-const blankTileValue = 0;
+const setTileBackground = "#ffffff";
+const blankTileBackground = "#ede5d5";
+const blankTileValue = -1;
 
 const hintIndex = 1;
 const lockedIndex = 2;
@@ -26,12 +27,11 @@ class Tile {
 // -----------------
 updateSettings();
 buildGameTiles();
-shuffleGameTiles();
-dealGameTiles();
 
 // METHODS ---------
 
 // TODO: Update the button settings on the board with the user's preferences. 
+// Add user's settings to the game board. 
 function updateSettings() {
 }
 
@@ -53,13 +53,36 @@ function buildGameTiles() {
         }
     }
     for(let y = 0; y < numColsOnBoard; y++) { // add the blank tiles
-        let tileObj = new Tile(blankTileColor, blankTileValue);
+        let tileObj = new Tile(blankTileBackground, blankTileValue);
         tiles.push(tileObj);
         tileIndex++;
     }
 
     // Build the game board with the tiles.
-    buildGameBoard(tiles);
+    if (tiles.length !== numColsOnBoard * numRowsOnBoard) {
+        console.error("Error:buildGameTiles: The number of tiles does not match the number of cells on the board. Length of tiles: " + tiles.length + ", expected: " + (numColsOnBoard * numRowsOnBoard));
+        return;
+    } else {
+        buildGameBoard(shuffleGameTiles(tiles));
+    }
+
+}
+
+// Shuffle game tiles. -----------------------------------------------------------------
+// - This function will shuffle the tiles so that the game board is different each time.
+// - The tiles array passed in should be a constant and is not shuffled. Instead, a new array of shuffled tile indices is returned.
+// - Required: buildGameTiles() must be called before this function is called, so that the tiles array exists.
+function shuffleGameTiles(tiles) {
+
+    for (let x = 0; x < 5; x++) {  // Shuffle the tiles twice for better randomness.
+        for (let i = tiles.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            // shuffledTilesByIndex.push(j);
+            // console.log('Shuffled index: ' + j);
+            [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
+        }
+    }
+    return tiles;
 }
 
 // Build the game board and deal the tiles.
@@ -69,40 +92,41 @@ function buildGameBoard(tiles) {
     var tileValue = 0;
     var tilesIndex = 0;
 
-    for (let r = 0; r < numRowsOnBoard; r++) {
-        // Blank row between each row of cells
-        let tr = document.createElement("tr");
-        fragment.appendChild(tr);
+       // Build the game board with the tiles.
+    if (tiles.length !== numColsOnBoard * numRowsOnBoard) {
+        console.error("Error:buildGameBoard: The number of tiles does not match the number of cells on the board. Length of tiles: " + tiles.length + ", expected: " + (numColsOnBoard * numRowsOnBoard));
+        return;
+    } else {
+        for (let r = 0; r < numRowsOnBoard; r++) {
+            // Blank row between each row of cells
+            let tr = document.createElement("tr");
+            fragment.appendChild(tr);
 
-        for (let c = 0; c < numColsOnBoard; c++) {
-            let td = document.createElement("td");
-            td.dataset.row = r;
-            td.dataset.col = c;
-            td.dataset.index = tilesIndex;
-            td.textContent = tiles[tilesIndex].value;
-            td.style.color = tiles[tilesIndex].color;
-            tr.appendChild(td);
-            tilesIndex++;
+            for (let c = 0; c < numColsOnBoard; c++) {
+                let td = document.createElement("td");
+                td.dataset.row = r;
+                td.dataset.col = c;
+                td.dataset.index = tilesIndex;
+                if (tiles[tilesIndex].value === blankTileValue) {
+                    td.style.backgroundColor = blankTileBackground;
+                } else {
+                    td.style.backgroundColor = setTileBackground;
+                    td.textContent = tiles[tilesIndex].value;
+                    td.style.color = tiles[tilesIndex].color;
+                }
+                tr.appendChild(td);
+                tilesIndex++;
+            }
+            fragment.appendChild(tr);
         }
-        fragment.appendChild(tr);
+        table.appendChild(fragment);
+
+        // If the cell is clicked, log the row, column, and index of the cell. This is for testing purposes only.
+        table.addEventListener("click", (e) => {
+            const cell = e.target.closest("td");
+            if (!cell) return;
+
+            console.log(`Row: ${cell.dataset.row}, Col: ${cell.dataset.col}, Index: ${cell.dataset.index}`);
+        });
     }
-    table.appendChild(fragment);
-
-    // Example: Handle clicks on any cell
-    table.addEventListener("click", (e) => {
-        const cell = e.target.closest("td");
-        if (!cell) return;
-
-        console.log(`Row: ${cell.dataset.row}, Col: ${cell.dataset.col}, Index: ${cell.dataset.index}`);
-    });
-}
-
-// TODO: Shuffle game tiles.
-function shuffleGameTiles() {
-
-}
-
-// TODO: Deal game tiles.
-function dealGameTiles() {
-
 }
