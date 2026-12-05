@@ -5,8 +5,9 @@ const numColsOnBoard = 9;    // also the number of blank tiles in the game
 const numRowsOnBoard = 10;
 
 const setColors = ["#f9633b", "#6b8f3a", "#0086bb"];
-const blankTileColor = "#ede5d5";
-const blankTileValue = 0;
+const setTileBackground = "#ffffff";
+const blankTileBackground = "#ede5d5";
+const blankTileValue = -1;
 
 const hintIndex = 1;
 const lockedIndex = 2;
@@ -26,8 +27,6 @@ class Tile {
 // -----------------
 updateSettings();
 buildGameTiles();
-shuffleGameTiles();
-dealGameTiles();
 
 // METHODS ---------
 
@@ -53,7 +52,7 @@ function buildGameTiles() {
         }
     }
     for(let y = 0; y < numColsOnBoard; y++) { // add the blank tiles
-        let tileObj = new Tile(blankTileColor, blankTileValue);
+        let tileObj = new Tile(blankTileBackground, blankTileValue);
         tiles.push(tileObj);
         tileIndex++;
     }
@@ -79,8 +78,13 @@ function buildGameBoard(tiles) {
             td.dataset.row = r;
             td.dataset.col = c;
             td.dataset.index = tilesIndex;
-            td.textContent = tiles[tilesIndex].value;
-            td.style.color = tiles[tilesIndex].color;
+            if (tiles[tilesIndex].value === blankTileValue) {
+                td.style.backgroundColor = blankTileBackground;
+            } else {
+                td.style.backgroundColor = setTileBackground;
+                td.textContent = tiles[tilesIndex].value;
+                td.style.color = tiles[tilesIndex].color;
+            }
             tr.appendChild(td);
             tilesIndex++;
         }
@@ -99,10 +103,5 @@ function buildGameBoard(tiles) {
 
 // TODO: Shuffle game tiles.
 function shuffleGameTiles() {
-
-}
-
-// TODO: Deal game tiles.
-function dealGameTiles() {
-
+    
 }

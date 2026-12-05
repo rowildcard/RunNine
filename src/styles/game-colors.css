@@ -238,8 +238,8 @@ td.bars:hover { background-color: #ede5d5; }
 /* TABLE GAME BOARD modifier */
 table.board {
     border-collapse: separate; 
-    border-spacing: 5px;
-    background-color: #ffffff;
+    border-spacing: 5px 20px;
+    background-color: #f4f9ff;
     empty-cells: show;
     padding: 5px;
     margin: 0 auto;
@@ -251,7 +251,6 @@ table.board {
 }
 table.board:tr {
     height: 20px;
-    background-color: #005249;
 }
 table.board:td {
     width: 50px;
@@ -260,8 +259,7 @@ table.board:td {
     text-align: center;
     vertical-align: middle;
     cursor: pointer;
-    color: #0086bb;
-    background-color: #f4f9ff;
+    background-color: #fff;
 }
 td.bars:hover { background-color: #ede5d5; }
 
