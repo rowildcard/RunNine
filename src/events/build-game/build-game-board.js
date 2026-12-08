@@ -121,19 +121,14 @@ function buildGameBoard(tiles) {
         }
         table.appendChild(fragment);
 
-        // If the cell is clicked, log the row, column, and index of the cell. This is for testing purposes only.
+        // If a cell is clicked, highlight it.
+        // 
         table.addEventListener("click", (e) => {
             const cell = e.target.closest("td");
             if (!cell) {
                 return;
             } else {
-                // cell.style.border = "4px solid #f9633b";
-                // highlightTile(cell, "#f9633b");
-                cell.style.boxShadow = "inset 0 0 0 4px #f9633b";
-                // Highlight the selected tile. 
-
-                // If this is a blank tile, a move has started. 
-                // else, if (move) do the move and save the new board. 
+                highlightTile(cell, "#f9633b");
             }
         });
     }
@@ -142,5 +137,10 @@ function buildGameBoard(tiles) {
 // Highlight a table cell.
 //  - Change the border color of 'cell' to the 'highlightColor'. 
 function highlightTile(cell, highlightColor) {
+    cell.style.boxShadow = "inset 0 0 0 4px #f9633b";
+}
 
+// Remove the highlight from a table cell.
+function undoTileHighlight(cell) {
+    cell.style.boxShadow = "none";
 }
