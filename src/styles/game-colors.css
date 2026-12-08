@@ -117,7 +117,7 @@ body {
     font-weight: bold;
     width: 90px;
 }
-.button-quit:hover {
+.button--quit:hover {
     background-color: #f9633b;
     color: #f4f9ff;
 }

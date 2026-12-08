@@ -124,9 +124,23 @@ function buildGameBoard(tiles) {
         // If the cell is clicked, log the row, column, and index of the cell. This is for testing purposes only.
         table.addEventListener("click", (e) => {
             const cell = e.target.closest("td");
-            if (!cell) return;
+            if (!cell) {
+                return;
+            } else {
+                // cell.style.border = "4px solid #f9633b";
+                // highlightTile(cell, "#f9633b");
+                cell.style.boxShadow = "inset 0 0 0 4px #f9633b";
+                // Highlight the selected tile. 
 
-            console.log(`Row: ${cell.dataset.row}, Col: ${cell.dataset.col}, Index: ${cell.dataset.index}`);
+                // If this is a blank tile, a move has started. 
+                // else, if (move) do the move and save the new board. 
+            }
         });
     }
+}
+
+// Highlight a table cell.
+//  - Change the border color of 'cell' to the 'highlightColor'. 
+function highlightTile(cell, highlightColor) {
+
 }
