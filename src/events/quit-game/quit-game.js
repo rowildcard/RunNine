@@ -3,6 +3,6 @@ function quitGame() {
     const quitGame = confirm("Are you sure you want to quit the game? All progress will be lost.");
     if (quitGame) {
         // If the user confirms, redirect to the home page.
-        window.location.href = "../../../index.html";
+        window.location.replace("../../../index.html");
     }
 }
