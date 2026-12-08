@@ -53,6 +53,8 @@ class Tile {
     }
 }
 
+const moveInProgress = false;
+
 // -----------------
 // Setup the game
 // -----------------
@@ -77,7 +79,7 @@ function buildGameTiles() {
     for(let i = 0; i < setColors.length; i++) { // assign the tile color...
         for(let j = 0; j < numSequencesInSet; j++) { // ...for each set
             for(let x = 0; x < numColsOnBoard; x++) { // assign the tile value
-                let tileObj = new Tile(setColors[i], x, cellState.none);
+                let tileObj = new Tile(setColors[i], x+1, cellState.none);
                 tiles.push(tileObj);
                 tileIndex++;
             }
@@ -96,7 +98,6 @@ function buildGameTiles() {
     } else {
         buildGameBoard(shuffleGameTiles(tiles));
     }
-
 }
 
 // Shuffle game tiles. -----------------------------------------------------------------
@@ -123,7 +124,7 @@ function buildGameBoard(tiles) {
     var tileValue = 0;
     var tilesIndex = 0;
 
-       // Build the game board with the tiles.
+    // Build the game board with the tiles.
     if (tiles.length !== numColsOnBoard * numRowsOnBoard) {
         console.error("Error:buildGameBoard: The number of tiles does not match the number of cells on the board. Length of tiles: " + tiles.length + ", expected: " + (numColsOnBoard * numRowsOnBoard));
         return;
@@ -159,14 +160,43 @@ function buildGameBoard(tiles) {
             if (!cell) {
                 return;
             } else {
-                highlightTile(cell, "#ffbf00");
+                processCellClick(cell, tiles);
                 // STATES
-                console.log("Cell clicked: row " + cell.dataset.row + ", col " + cell.dataset.col + ", index " + cell.dataset.index + ", state " + tiles[cell.dataset.index].state);
-                cell.dataset.state = cellState.selected;
-                const index = cell.dataset.index;
-                console.log("Cell clicked: row " + cell.dataset.row + ", col " + cell.dataset.col + ", index " + index + ", state " + cell.dataset.state);  
+                // console.log("Cell clicked: row " + cell.dataset.row + ", col " + cell.dataset.col + ", index " + cell.dataset.index + ", state " + tiles[cell.dataset.index].state);
+                // tiles[cell.dataset.index].state = cellState.selected; 
+                // console.log("Cell clicked: row " + cell.dataset.row + ", col " + cell.dataset.col + ", index " + cell.dataset.index + ", state " + tiles[cell.dataset.index].state);
             }
         });
+    }
+}
+
+// Determine which action to perform for a cell click event.
+//
+// If(moveInProgress) { 
+//      if (validMove(one of the tiles selected is blank)) { 
+//          moveTile();    
+//          unhighlightTile(all); 
+//          moveInProgress = false; 
+//          disable Move button;} 
+//      else { 
+//          moveInProgress = true; 
+//          highlightTile(); 
+//          enable Move button; }
+// else {
+//      highlightTile();}
+
+function processCellClick(cell, tiles) {
+    const index = cell.dataset.index;
+    const tile = tiles[index];
+
+    if (tile.state === cellState.selected) {
+        // If the tile is already selected, deselect it.
+        tile.state = cellState.none;
+        undoTileHighlight(cell);
+    } else {
+        // If the tile is not selected, select it.
+        tile.state = cellState.selected;
+        highlightTile(cell, "#ffbf00");
     }
 }
 
