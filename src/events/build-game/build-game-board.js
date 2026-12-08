@@ -121,12 +121,26 @@ function buildGameBoard(tiles) {
         }
         table.appendChild(fragment);
 
-        // If the cell is clicked, log the row, column, and index of the cell. This is for testing purposes only.
+        // If a cell is clicked, highlight it.
+        // 
         table.addEventListener("click", (e) => {
             const cell = e.target.closest("td");
-            if (!cell) return;
-
-            console.log(`Row: ${cell.dataset.row}, Col: ${cell.dataset.col}, Index: ${cell.dataset.index}`);
+            if (!cell) {
+                return;
+            } else {
+                highlightTile(cell, "#f9633b");
+            }
         });
     }
+}
+
+// Highlight a table cell.
+//  - Change the border color of 'cell' to the 'highlightColor'. 
+function highlightTile(cell, highlightColor) {
+    cell.style.boxShadow = "inset 0 0 0 4px #f9633b";
+}
+
+// Remove the highlight from a table cell.
+function undoTileHighlight(cell) {
+    cell.style.boxShadow = "none";
 }
