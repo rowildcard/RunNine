@@ -5,22 +5,56 @@ const numColsOnBoard = 9;    // also the number of blank tiles in the game
 const numRowsOnBoard = 10;
 
 const setColors = ["#f9633b", "#6b8f3a", "#0086bb"];
+const numSequencesInSet = 3;
 const setTileBackground = "#ffffff";
 const blankTileBackground = "#ede5d5";
 const blankTileValue = -1;
 
-const hintIndex = 1;
-const lockedIndex = 2;
-const selectedIndex = 0;
+const cellState = Object.freeze({
+    none: 0,
+    hint: 1,
+    locked: 2,
+    selected: 3
+});
 
-const numSequencesInSet = 3;
+const validStates = new Set(Object.values(cellState));
 
 class Tile {
-    constructor(color, value) {
+    #color;
+    #value;
+    #state;
+
+    constructor(color, value, state = cellState.none) {
         this.color = color;
         this.value = value;
+        this.state = state; // Triggers the setter below for initial validation
+    }
+
+    get color() {
+        return this.#color;
+    }
+    get value() {
+        return this.#value ;
+    }
+    get state() {
+        return this.#state;
+    }
+    set color(newColor) {
+        this.#color = newColor;
+    }
+    set value(newValue) {
+        this.#value = newValue;
+    }
+    set state(newState) {
+        if (!validStates.has(newState)) {
+            throw new Error(`Invalid tile state: "${newState}". Expected a value from cellState.`);
+        }
+        this.#state = newState;
     }
 }
+
+const moveInProgress = false;
+let selectedTileIndex = -1;
 
 // -----------------
 // Setup the game
@@ -46,14 +80,14 @@ function buildGameTiles() {
     for(let i = 0; i < setColors.length; i++) { // assign the tile color...
         for(let j = 0; j < numSequencesInSet; j++) { // ...for each set
             for(let x = 0; x < numColsOnBoard; x++) { // assign the tile value
-                let tileObj = new Tile(setColors[i], x);
+                let tileObj = new Tile(setColors[i], x+1, cellState.none);
                 tiles.push(tileObj);
                 tileIndex++;
             }
         }
     }
     for(let y = 0; y < numColsOnBoard; y++) { // add the blank tiles
-        let tileObj = new Tile(blankTileBackground, blankTileValue);
+        let tileObj = new Tile(blankTileBackground, blankTileValue, cellState.none);
         tiles.push(tileObj);
         tileIndex++;
     }
@@ -65,7 +99,6 @@ function buildGameTiles() {
     } else {
         buildGameBoard(shuffleGameTiles(tiles));
     }
-
 }
 
 // Shuffle game tiles. -----------------------------------------------------------------
@@ -92,7 +125,7 @@ function buildGameBoard(tiles) {
     var tileValue = 0;
     var tilesIndex = 0;
 
-       // Build the game board with the tiles.
+    // Build the game board with the tiles.
     if (tiles.length !== numColsOnBoard * numRowsOnBoard) {
         console.error("Error:buildGameBoard: The number of tiles does not match the number of cells on the board. Length of tiles: " + tiles.length + ", expected: " + (numColsOnBoard * numRowsOnBoard));
         return;
@@ -107,6 +140,7 @@ function buildGameBoard(tiles) {
                 td.dataset.row = r;
                 td.dataset.col = c;
                 td.dataset.index = tilesIndex;
+                
                 if (tiles[tilesIndex].value === blankTileValue) {
                     td.style.backgroundColor = blankTileBackground;
                 } else {
@@ -122,22 +156,66 @@ function buildGameBoard(tiles) {
         table.appendChild(fragment);
 
         // If a cell is clicked, highlight it.
-        // 
         table.addEventListener("click", (e) => {
             const cell = e.target.closest("td");
             if (!cell) {
                 return;
             } else {
-                highlightTile(cell, "#f9633b");
+                processCellClick(cell, tiles);
+                // STATES
+                // console.log("Cell clicked: row " + cell.dataset.row + ", col " + cell.dataset.col + ", index " + cell.dataset.index + ", state " + tiles[cell.dataset.index].state);
+                // tiles[cell.dataset.index].state = cellState.selected; 
+                // console.log("Cell clicked: row " + cell.dataset.row + ", col " + cell.dataset.col + ", index " + cell.dataset.index + ", state " + tiles[cell.dataset.index].state);
             }
         });
     }
 }
 
+function processCellClick(cell, tiles) {
+    const index = cell.dataset.index;
+    const tile = tiles[index];
+
+    if (tile.state === cellState.selected) {
+        // If the tile is already selected, deselect it.
+        tile.state = cellState.none;
+        undoTileHighlight(cell);
+        selectedTileIndex = -1; // Reset the selected tile index
+    } 
+    else {
+        // if another tile on the board is already selected, deselect it first.
+        if (selectedTileIndex !== -1) {
+            // deselect the previous tile
+            tiles[selectedTileIndex].state = cellState.none;
+            const previousCell = table.querySelector(`td[data-index="${selectedTileIndex}"]`);
+            undoTileHighlight(previousCell);
+            selectedTileIndex = -1; // Reset the selected tile index
+        }
+        tile.state = cellState.selected;
+        highlightTile(cell, "#ffbf00");
+        selectedTileIndex = index; // Update the selected tile index
+    }
+}
+// I need to figure out an intuitive move process for the player since I'm not using drag and drop.
+//
+// Determine which action to perform for a cell click event.
+//
+// If(moveInProgress) { 
+//      if (validMove(one of the tiles selected is blank)) { 
+//          moveTile();    
+//          unhighlightTile(all); 
+//          moveInProgress = false; 
+//          disable Move button;} 
+//      else { 
+//          moveInProgress = true; 
+//          highlightTile(); 
+//          enable Move button; }
+// else {
+//      highlightTile();}
+
 // Highlight a table cell.
 //  - Change the border color of 'cell' to the 'highlightColor'. 
 function highlightTile(cell, highlightColor) {
-    cell.style.boxShadow = "inset 0 0 0 4px #f9633b";
+    cell.style.boxShadow = "inset 0 0 0 4px " + highlightColor;
 }
 
 // Remove the highlight from a table cell.
