@@ -8,17 +8,48 @@ const setColors = ["#f9633b", "#6b8f3a", "#0086bb"];
 const setTileBackground = "#ffffff";
 const blankTileBackground = "#ede5d5";
 const blankTileValue = -1;
-
-const hintIndex = 1;
-const lockedIndex = 2;
-const selectedIndex = 0;
-
 const numSequencesInSet = 3;
 
+const cellState = Object.freeze({
+    none: 0,
+    hint: 1,
+    locked: 2,
+    selected: 3
+});
+
+const validStates = new Set(Object.values(cellState));
+
 class Tile {
-    constructor(color, value) {
+    #color;
+    #value;
+    #state;
+
+    constructor(color, value, state = cellState.none) {
         this.color = color;
         this.value = value;
+        this.state = state; // Triggers the setter below for initial validation
+    }
+
+    get color() {
+        return this.#color;
+    }
+    get value() {
+        return this.#value ;
+    }
+    get state() {
+        return this.#state;
+    }
+    set color(newColor) {
+        this.#color = newColor;
+    }
+    set value(newValue) {
+        this.#value = newValue;
+    }
+    set state(newState) {
+        if (!validStates.has(newState)) {
+            throw new Error(`Invalid tile state: "${newState}". Expected a value from cellState.`);
+        }
+        this.#state = newState;
     }
 }
 
@@ -46,14 +77,14 @@ function buildGameTiles() {
     for(let i = 0; i < setColors.length; i++) { // assign the tile color...
         for(let j = 0; j < numSequencesInSet; j++) { // ...for each set
             for(let x = 0; x < numColsOnBoard; x++) { // assign the tile value
-                let tileObj = new Tile(setColors[i], x);
+                let tileObj = new Tile(setColors[i], x, cellState.none);
                 tiles.push(tileObj);
                 tileIndex++;
             }
         }
     }
     for(let y = 0; y < numColsOnBoard; y++) { // add the blank tiles
-        let tileObj = new Tile(blankTileBackground, blankTileValue);
+        let tileObj = new Tile(blankTileBackground, blankTileValue, cellState.none);
         tiles.push(tileObj);
         tileIndex++;
     }
@@ -107,6 +138,7 @@ function buildGameBoard(tiles) {
                 td.dataset.row = r;
                 td.dataset.col = c;
                 td.dataset.index = tilesIndex;
+                
                 if (tiles[tilesIndex].value === blankTileValue) {
                     td.style.backgroundColor = blankTileBackground;
                 } else {
@@ -122,13 +154,17 @@ function buildGameBoard(tiles) {
         table.appendChild(fragment);
 
         // If a cell is clicked, highlight it.
-        // 
         table.addEventListener("click", (e) => {
             const cell = e.target.closest("td");
             if (!cell) {
                 return;
             } else {
-                highlightTile(cell, "#f9633b");
+                highlightTile(cell, "#ffbf00");
+                // STATES
+                console.log("Cell clicked: row " + cell.dataset.row + ", col " + cell.dataset.col + ", index " + cell.dataset.index + ", state " + tiles[cell.dataset.index].state);
+                cell.dataset.state = cellState.selected;
+                const index = cell.dataset.index;
+                console.log("Cell clicked: row " + cell.dataset.row + ", col " + cell.dataset.col + ", index " + index + ", state " + cell.dataset.state);  
             }
         });
     }
@@ -137,7 +173,7 @@ function buildGameBoard(tiles) {
 // Highlight a table cell.
 //  - Change the border color of 'cell' to the 'highlightColor'. 
 function highlightTile(cell, highlightColor) {
-    cell.style.boxShadow = "inset 0 0 0 4px #f9633b";
+    cell.style.boxShadow = "inset 0 0 0 4px " + highlightColor;
 }
 
 // Remove the highlight from a table cell.
