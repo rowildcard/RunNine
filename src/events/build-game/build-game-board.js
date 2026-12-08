@@ -10,6 +10,13 @@ const setTileBackground = "#ffffff";
 const blankTileBackground = "#ede5d5";
 const blankTileValue = -1;
 
+const borderColor = Object.freeze({
+    deselected: "#cccccc",
+    selected: "#ffbf00", 
+    hint: "#b4c997",
+    locked: "#005249"
+});
+
 const cellState = Object.freeze({
     none: 0,
     hint: 1,
@@ -162,18 +169,26 @@ function buildGameBoard(tiles) {
                 return;
             } else {
                 processCellClick(cell, tiles);
-                // STATES
-                // console.log("Cell clicked: row " + cell.dataset.row + ", col " + cell.dataset.col + ", index " + cell.dataset.index + ", state " + tiles[cell.dataset.index].state);
-                // tiles[cell.dataset.index].state = cellState.selected; 
-                // console.log("Cell clicked: row " + cell.dataset.row + ", col " + cell.dataset.col + ", index " + cell.dataset.index + ", state " + tiles[cell.dataset.index].state);
             }
         });
     }
 }
 
+// EVENT: Cell Clicked
+//  - This function is called when a cell is clicked. It will highlight the cell and update the selected tile index.
+//  - If a tile is already selected, it will deselect it first before selecting the new tile.
 function processCellClick(cell, tiles) {
     const index = cell.dataset.index;
     const tile = tiles[index];
+
+    if (tile.value == 1) {
+        highlightTile(cell, borderColor.locked);
+        return;
+    }
+    if (tile.value == 2) {
+        highlightTile(cell, borderColor.hint);
+        return;
+    }
 
     if (tile.state === cellState.selected) {
         // If the tile is already selected, deselect it.
