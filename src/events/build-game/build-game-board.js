@@ -5,10 +5,10 @@ const numColsOnBoard = 9;    // also the number of blank tiles in the game
 const numRowsOnBoard = 10;
 
 const setColors = ["#f9633b", "#6b8f3a", "#0086bb"];
+const numSequencesInSet = 3;
 const setTileBackground = "#ffffff";
 const blankTileBackground = "#ede5d5";
 const blankTileValue = -1;
-const numSequencesInSet = 3;
 
 const cellState = Object.freeze({
     none: 0,
@@ -54,6 +54,7 @@ class Tile {
 }
 
 const moveInProgress = false;
+let selectedTileIndex = -1;
 
 // -----------------
 // Setup the game
@@ -170,6 +171,32 @@ function buildGameBoard(tiles) {
     }
 }
 
+function processCellClick(cell, tiles) {
+    const index = cell.dataset.index;
+    const tile = tiles[index];
+
+    if (tile.state === cellState.selected) {
+        // If the tile is already selected, deselect it.
+        tile.state = cellState.none;
+        undoTileHighlight(cell);
+        selectedTileIndex = -1; // Reset the selected tile index
+    } 
+    else {
+        // if another tile on the board is already selected, deselect it first.
+        if (selectedTileIndex !== -1) {
+            // deselect the previous tile
+            tiles[selectedTileIndex].state = cellState.none;
+            const previousCell = table.querySelector(`td[data-index="${selectedTileIndex}"]`);
+            undoTileHighlight(previousCell);
+            selectedTileIndex = -1; // Reset the selected tile index
+        }
+        tile.state = cellState.selected;
+        highlightTile(cell, "#ffbf00");
+        selectedTileIndex = index; // Update the selected tile index
+    }
+}
+// I need to figure out an intuitive move process for the player since I'm not using drag and drop.
+//
 // Determine which action to perform for a cell click event.
 //
 // If(moveInProgress) { 
@@ -184,21 +211,6 @@ function buildGameBoard(tiles) {
 //          enable Move button; }
 // else {
 //      highlightTile();}
-
-function processCellClick(cell, tiles) {
-    const index = cell.dataset.index;
-    const tile = tiles[index];
-
-    if (tile.state === cellState.selected) {
-        // If the tile is already selected, deselect it.
-        tile.state = cellState.none;
-        undoTileHighlight(cell);
-    } else {
-        // If the tile is not selected, select it.
-        tile.state = cellState.selected;
-        highlightTile(cell, "#ffbf00");
-    }
-}
 
 // Highlight a table cell.
 //  - Change the border color of 'cell' to the 'highlightColor'. 
