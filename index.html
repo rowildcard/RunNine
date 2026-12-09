@@ -35,7 +35,7 @@
     <!-- SETTING OPTIONS ----------->
     <div>
         <h2>Setting Options</h2>
-            <h3>Hints are xxx</h3>
+            <h3>Hints are <span id="hints-status">on</span></h3>
                 <label class="switch">
                     <input type="checkbox" role="switch" aria-label="Toggle setting" checked>
                     <span class="slider"></span>
@@ -43,36 +43,47 @@
             <h3>Shuffles</h3>
                 <form>
                     <input type="radio" id="easy" name="shuffle-group" value="0" onclick="">
-                    <label for="easy">3 shuffles max</label><br>
+                    <label for="easy"> <span id="easy-shuffles">0</span></label><br>
 
                     <input type="radio" id="normal" name="shuffle-group" value="1" onclick="" checked>
-                    <label for="normal">2 shuffles max <em>(default)</em></label><br>
+                    <label for="normal"><span id="normal-shuffles">0</span>&nbsp;<em>(default)</em></label><br>
 
                     <input type="radio" id="hard" name="shuffle-group" value="2" onclick="">
-                    <label for="hard">0 shuffles</label>
+                    <label for="hard"><span id="hard-shuffles">0</span></label>
                 </form>
             <h3>Slides</h3>
                 <form>
                     <input type="radio" id="easy" name="slide-group" value="0" onclick="">
-                    <label for="easy">3 slides max</label><br>
+                    <label for="easy"><span id="easy-slides">0</span></label><br>
 
                     <input type="radio" id="normal" name="slide-group" value="1" onclick="" checked>
-                    <label for="normal">2 slides max <em>(default)</em></label><br>
+                    <label for="normal"><span id="normal-slides">0</span>&nbsp;<em>(default)</em></label><br>
 
                     <input type="radio" id="hard" name="slide-group" value="2" onclick="">
-                    <label for="hard">0 slides</label>
+                    <label for="hard"><span id="hard-slides">0</span></label>
                 </form>
             <h3>Timer</h3>
+                <form>
+                    <input type="radio" id="easy" name="timer-group" value="7600" onclick="">
+                    <label for="easy"><span id="easy-timer">0</span></label><br>
+
+                    <input type="radio" id="normal" name="timer-group" value="3600" onclick="" checked>
+                    <label for="normal"><span id="normal-timer">0</span>&nbsp;<em>(default)</em></label><br>
+
+                    <input type="radio" id="hard" name="timer-group" value="1800" onclick="">
+                    <label for="hard"><span id="hard-timer">0</span></label>
+                </form>
             <h3>Undos</h3>
                 <form>
                     <input type="radio" id="easy" name="undo-group" value="0" onclick="">
-                    <label for="easy">3 undos max</label><br>
+                    <label for="easy"><span id="easy-undos">0</span></label><br>
 
                     <input type="radio" id="normal" name="undo-group" value="1" onclick="" checked>
-                    <label for="normal">2 undos max <em>(default)</em></label><br>
+                    <label for="normal"><span id="normal-undos">0</span>&nbsp;<em>(default)</em></label><br>
 
                     <input type="radio" id="hard" name="undo-group" value="2" onclick="">
-                    <label for="hard">0 undos</label>
+                    <label for="hard"><span id="hard-undos">0</span></label>
                 </form>
     </div>
+    <script src="./src/app.js"></script>
 </body>

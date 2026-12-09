@@ -65,6 +65,15 @@ let selectedTileIndex = -1;
 
 // -----------------
 // Setup the game
+//
+// Steps for setting up the game board:
+// 1. updateSettings()
+// 2. buildGameTiles()
+// 3. shuffleGameTiles()
+// 4. buildGameBoard()
+// 5. lock any tiles that are already in the correct position (if any)
+// 6. add event listeners for cell clicks
+//
 // -----------------
 updateSettings();
 buildGameTiles();
@@ -210,6 +219,7 @@ function processCellClick(cell, tiles) {
         selectedTileIndex = index; // Update the selected tile index
     }
 }
+
 // I need to figure out an intuitive move process for the player since I'm not using drag and drop.
 //
 // Determine which action to perform for a cell click event.
