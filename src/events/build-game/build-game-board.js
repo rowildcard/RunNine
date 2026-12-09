@@ -86,9 +86,10 @@ function updateSettings() {
 }
 
 // Build the game tiles.
-//  - This function builds an unchanging array of Tile objects. These are the game pieces. 
+//  - This function builds an array of Tile objects. These are the game pieces. 
 //  - There are a total of 90 tiles in the game. 
 //  - 81 of them are colored and numbered, and 9 of them are blank.
+//  - The tiles are created in order but then shuffled before being dealt.
 function buildGameTiles() {
     let tiles = [];
     let tileIndex = 0;
@@ -108,7 +109,7 @@ function buildGameTiles() {
         tileIndex++;
     }
 
-    // Build the game board with the tiles.
+    // Shuffle the tiles and then build the game board and deal the tiles.
     if (tiles.length !== numColsOnBoard * numRowsOnBoard) {
         console.error("Error:buildGameTiles: The number of tiles does not match the number of cells on the board. Length of tiles: " + tiles.length + ", expected: " + (numColsOnBoard * numRowsOnBoard));
         return;
@@ -118,22 +119,20 @@ function buildGameTiles() {
 }
 
 // Shuffle game tiles. -----------------------------------------------------------------
-// - This function will shuffle the tiles so that the game board is different each time.
-// - The tiles array passed in should be a constant and is not shuffled. Instead, a new array of shuffled tile indices is returned.
+// - Shuffles the tiles so that the game board is different each time.
 // - Required: buildGameTiles() must be called before this function is called, so that the tiles array exists.
 function shuffleGameTiles(tiles) {
 
-    for (let x = 0; x < 5; x++) {  // Shuffle the tiles twice for better randomness.
+    for (let x = 0; x < 5; x++) {  // Shuffle the tiles multiple times for better randomness.
         for (let i = tiles.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
-            // shuffledTilesByIndex.push(j);
-            // console.log('Shuffled index: ' + j);
             [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
         }
     }
     return tiles;
 }
 
+// EVENT: Game started.
 // Build the game board and deal the tiles.
 //  - The game board is a 10x9 table of cells. 
 //  - Each cell will be dealt a tile from the tiles array. 
@@ -141,7 +140,6 @@ function buildGameBoard(tiles) {
     var tileValue = 0;
     var tilesIndex = 0;
 
-    // Build the game board with the tiles.
     if (tiles.length !== numColsOnBoard * numRowsOnBoard) {
         console.error("Error:buildGameBoard: The number of tiles does not match the number of cells on the board. Length of tiles: " + tiles.length + ", expected: " + (numColsOnBoard * numRowsOnBoard));
         return;
@@ -184,23 +182,26 @@ function buildGameBoard(tiles) {
 }
 
 // EVENT: Cell Clicked
-//  - This function is called when a cell is clicked. It will highlight the cell and update the selected tile index.
-//  - If a tile is already selected, it will deselect it first before selecting the new tile.
+//  - This function is called when a cell is clicked. 
+//  - Selected tiles get a colored border. 
+//  - Only one tile can be selected at a time. 
 function processCellClick(cell, tiles) {
     const index = cell.dataset.index;
     const tile = tiles[index];
 
+    // This is test code to see what the "locked" border color looks like. 
     if (tile.value == 1) {
         highlightTile(cell, borderColor.locked);
         return;
     }
+    // This is test code to see what the "hint" border color looks like.
     if (tile.value == 2) {
         highlightTile(cell, borderColor.hint);
         return;
     }
 
+    // If the tile is already selected, deselect it.
     if (tile.state === cellState.selected) {
-        // If the tile is already selected, deselect it.
         tile.state = cellState.none;
         undoTileHighlight(cell);
         selectedTileIndex = -1; // Reset the selected tile index
@@ -208,7 +209,6 @@ function processCellClick(cell, tiles) {
     else {
         // if another tile on the board is already selected, deselect it first.
         if (selectedTileIndex !== -1) {
-            // deselect the previous tile
             tiles[selectedTileIndex].state = cellState.none;
             const previousCell = table.querySelector(`td[data-index="${selectedTileIndex}"]`);
             undoTileHighlight(previousCell);
