@@ -30,17 +30,17 @@ document.getElementById("hints-status").textContent = `On`;
 // Shuffles
 document.getElementById("easy-shuffles").textContent = `${easySettings.numOfShuffles} shuffles, max`;
 document.getElementById("normal-shuffles").textContent = `${normalSettings.numOfShuffles} shuffles, max`;
-document.getElementById("hard-shuffles").textContent = `${hardSettings.numOfShuffles} shuffles, max`;
+document.getElementById("hard-shuffles").textContent = `${hardSettings.numOfShuffles} shuffle, max`;
 
 // Slides
 document.getElementById("easy-slides").textContent = `${easySettings.numOfSlides} slides, max`; 
 document.getElementById("normal-slides").textContent = `${normalSettings.numOfSlides} slides, max`;
-document.getElementById("hard-slides").textContent = `${hardSettings.numOfSlides} slides, max`;
+document.getElementById("hard-slides").textContent = `${hardSettings.numOfSlides} slide, max`;
 
 // Timer
-document.getElementById("easy-timer").textContent = `${easySettings.timerLimit} minutes time limit`;
-document.getElementById("normal-timer").textContent = `${normalSettings.timerLimit} minutes time limit`;
-document.getElementById("hard-timer").textContent = `${hardSettings.timerLimit} minutes time limit`;
+document.getElementById("easy-timer").textContent = `${easySettings.timerLimit}-minute time limit`;
+document.getElementById("normal-timer").textContent = `${normalSettings.timerLimit}-minute time limit`;
+document.getElementById("hard-timer").textContent = `${hardSettings.timerLimit}-minute time limit`;
 
 // Undos
 document.getElementById("easy-undos").textContent = `${easySettings.numOfUndos} undos, max`;
