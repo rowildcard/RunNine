@@ -79,9 +79,10 @@ let selectedTileIndex = -1;
 // 6. add event listeners for cell clicks
 //
 // -----------------
+let useTestData = false;    // TODO: a temporary parameter to build the game with test data instead of random values.
+
 updateSettings();
-buildGameTiles();
-// buildTestTiles(); // for testing game events
+buildGameTiles(useTestData);
 
 // METHODS ---------
 
@@ -95,31 +96,41 @@ function updateSettings() {
 //  - There are a total of 90 tiles in the game. 
 //  - 81 of them are colored and numbered, and 9 of them are blank.
 //  - The tiles are created in order but then shuffled before being dealt.
-function buildGameTiles() {
+function buildGameTiles(testing) {
     let tiles = [];
 
-    for(let i = 0; i < setColors.length; i++) { // assign the tile color...
-        for(let j = 0; j < numSequencesInSet; j++) { // ...for each set
-            for(let x = 0; x < numColsOnBoard; x++) { // assign the tile value
-                let tileObj = new Tile(setColors[i], x+1, cellState.none);
-                tiles.push(tileObj);
+    if(!testing) {
+        for(let i = 0; i < setColors.length; i++) { // assign the tile color...
+            for(let j = 0; j < numSequencesInSet; j++) { // ...for each set
+                for(let x = 0; x < numColsOnBoard; x++) { // assign the tile value
+                    let tileObj = new Tile(setColors[i], x+1, cellState.none);
+                    tiles.push(tileObj);
+                }
+            }
+        }
+        for(let y = 0; y < numColsOnBoard; y++) { // add the blank tiles
+            let tileObj = new Tile(blankTileBackground, blankTileValue, cellState.none);
+            tiles.push(tileObj);
+        }
+
+        // Shuffle the tiles and then build the game board and deal the tiles.
+        if (tiles.length !== numColsOnBoard * numRowsOnBoard) {
+            console.error("Error:buildGameTiles: The number of tiles does not match the number of cells on the board. Length of tiles: " + tiles.length + ", expected: " + (numColsOnBoard * numRowsOnBoard));
+            return;
+        } else {
+            if (!testing) {
+                buildGameBoard(shuffleGameTiles(tiles));
+            }
+            else {
+                buildGameBoard(tiles);
             }
         }
     }
-    for(let y = 0; y < numColsOnBoard; y++) { // add the blank tiles
-        let tileObj = new Tile(blankTileBackground, blankTileValue, cellState.none);
-        tiles.push(tileObj);
-    }
-
-    // Shuffle the tiles and then build the game board and deal the tiles.
-    if (tiles.length !== numColsOnBoard * numRowsOnBoard) {
-        console.error("Error:buildGameTiles: The number of tiles does not match the number of cells on the board. Length of tiles: " + tiles.length + ", expected: " + (numColsOnBoard * numRowsOnBoard));
-        return;
-    } else {
-        buildGameBoard(shuffleGameTiles(tiles));
-        // buildGameBoard(tiles);
+    else { 
+        buildTestTiles(); 
     }
 }
+
 // ===============================================
 //  TEST DATA
 // ===============================================
@@ -152,7 +163,6 @@ function buildTestTiles() {
         console.error("Error:buildGameTiles: The number of tiles does not match the number of cells on the board. Length of tiles: " + tiles.length + ", expected: " + (numColsOnBoard * numRowsOnBoard));
         return;
     } else {
-        // buildGameBoard(shuffleGameTiles(tiles));
         buildGameBoard(tiles);
     }
 }
@@ -216,7 +226,7 @@ function buildGameBoard(tiles) {
                             }
                             else {
                                 previousCellLocked = false;
-                                previousColor = "#000000";
+                                previousColor = "no color";
                             }
                         }
                     }
@@ -257,11 +267,6 @@ function processCellClick(cell, tiles) {
     const index = cell.dataset.index;
     const tile = tiles[index];
 
-    // This is test code to see what the "locked" border color looks like. 
-    if (tile.value == 1) {
-        highlightTile(cell, borderColor.locked);
-        return;
-    }
     // This is test code to see what the "hint" border color looks like.
     if (tile.value == 2) {
         highlightTile(cell, borderColor.hint);
@@ -306,6 +311,7 @@ function processCellClick(cell, tiles) {
 //      highlightTile();}
 
 // Lock a tile in place
+//  - A tile is locked when it is placed correctly in sequence. 
 function lockTile(cell) {
     highlightTile(cell, borderColor.locked);
     cell.classList.add("locked");
