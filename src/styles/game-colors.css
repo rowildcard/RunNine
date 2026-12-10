@@ -39,6 +39,7 @@ body {
     cursor: pointer;
     border-radius: 12px;
     font-weight: bold;
+    width: 80px;
 }
 .button--general:hover {
     background-color: #4d7fbd;
@@ -173,11 +174,11 @@ h1 {
     text-align: center;
 }
 h2 {
-    color: #8cacd3;
+    color: #2f3e86;
     font-family: Arial, sans-serif;
 }
 h3 {
-    color: #2f3e86;
+    color: #8cacd3;
     font-family: Arial, sans-serif;
 }
 p {
@@ -244,7 +245,7 @@ table {
     border-spacing: 5px;
     background-color: #ffffff;
     empty-cells: show;
-    padding: 5px;
+    padding: 0;
     margin: 0 auto;
     vertical-align: middle;
     display: inline;
@@ -298,9 +299,10 @@ td.bars:hover { background-color: #ede5d5; }
 /* TABLE BUTTONS modifier*/
 table.buttons {
     border-collapse: separate; 
-    background-color: #444;
+    border-spacing: 20px 0px;
+    background-color: #fff;
     empty-cells: show;
-    padding: 20px;
+    padding: 5px;
     margin: 0 auto;
     text-align: center;
 }
@@ -335,7 +337,14 @@ table.howto {
     margin: 0 auto;
     text-align: center;
     border-color: #2f3e86;
+    padding: 0;
     font-size: 14px;
+}
+th.howto {
+    height: 30px;
+    background-color: #bbb;
+    border: 2px solid #2f3e86;
+    padding: 6px;
 }
 tr.howto {
     height: 20px;
@@ -344,6 +353,7 @@ tr.howto {
 td.howto {
     vertical-align: middle;
     border: 2px auto;
+    padding: 6px;
 }
 /* td.howto-hint {
     vertical-align: middle;
