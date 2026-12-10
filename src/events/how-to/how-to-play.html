@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Table</title>
+    <link rel="stylesheet" href="../../styles/game-colors.css">
+</head>
+<body>
+    <h1>\ \ \ . . How to Play . . / / /</h1>
+        <h2>Description</h2>
+            <p>Run Nine is a solitaire game played with 81 <b>tiles</b> divided into three color <b>sets</b> and 9 tiles that are <b>blank</b> (a total of 90 tiles). 
+            Each color set contains 3 <b>sequences</b> numbered 1 through 9.</p>
+            <p>The game board has 10 <b>rows</b> with 9 <b>cells</b> each making a total of 90 cells.</p>
+            <p>The tiles are shuffled and placed on the game board face up.</p>
+            <p>The blank tiles represent cells that are open.</p>
+
+            <h2>Object</h2>
+            <p>The objective of the game is to arrange the <b>tiles</b> of the same color into <b>sequences</b>. 
+            Once the sequences are complete there will be one <b>rows</b> on the game board with all the blank <b>tiles</b>. 
+            Sequences must start with a tile value = 1 and that tile must go into the first <b>cell</b> of a row.</p>
+            <p>It does not matter which color is in which row.</p>
+            <p>It does not matter which row is left blank.</p>
+
+            <h2>Setup</h2>
+            <p>The 90 <b>tiles</b> are blind-shuffled and placed on the game board starting with <b>rows</b> 1 and continuing until each row is filled.</p>
+
+            <h2>Rules</h2>
+            <ul>
+                <li>A movable tile can only go to a blank cell.</li>
+                <li>A movable tile can only go to the <em>right</em> of a tile of the same color.</li>
+                <li>A movable tile can only go to the <em>right</em> of a tile that precedes it in sequence.</li>
+                <li>A tile with the value of 1 can <em>only</em> go into the first cell of a row.</li>
+            </ul>
+
+                <h3>Locked Tiles</h3>
+                <ul>
+                    <li>Tiles that are in sequence become locked to secure their position.</li>
+                    <li>Locks only begin once a tile with value 1 goes into the first cell of a row.</li>
+                    <li>When a tile of the same color with value 2 will become locked in the sequence when it's placed next to the locked 1 tile.</li>
+                </ul>
+
+
+                <h3>Moving Tiles</h3>
+                <ol>
+                    <li>Select a blank tile where you want to move to.</li>
+                    <li>Select the tile you want to move into the place of the blank tile.</li>
+                    <li>If this tile is <em>not</em> a valid move, the player will not be able to select it.</li>
+                    <li>You can click on an infinite number of color tiles. The blank tile will still be selected.</li>
+                    <li>Tap the “Move” button.</li> 
+                    <li>The tiles are switched.</li>
+                </ol>
+
+            <h2>Difficulty</h2>
+
+            <table class="howto">
+                <tr class="howto">
+                    <th class="howto">LEVEL</th>
+                    <th class="howto">HINTS</th>
+                    <th class="howto">SHUFFLES</th>
+                    <th class="howto">SLIDES</th>
+                    <th class="howto">TIMER</th>
+                    <th class="howto">UNDOS</th>
+                </tr>
+                <tr class="howto">
+                    <td class="howto">Easy</td>
+                    <td class="howto">On</td>
+                    <td class="howto">3</td>
+                    <td class="howto">5</td>
+                    <td class="howto">60 minutes</td>
+                    <td class="howto">10</td>
+                </tr>
+                <tr class="howto">
+                    <td class="howto">Normal*</td>
+                    <td class="howto">On</td>
+                    <td class="howto">2</td>
+                    <td class="howto">2</td>
+                    <td class="howto">30 minutes</td>
+                    <td class="howto">5</td>
+                </tr>
+                <tr class="howto">
+                    <td class="howto">Hard</td>
+                    <td class="howto">Off</td>
+                    <td class="howto">1</td>
+                    <td class="howto">1</td>
+                    <td class="howto">15 minutes</td>
+                    <td class="howto">2</td>
+                </tr>
+            </table>
+            <br><em>*default</em>
+
+            <h2>Settings</h2>
+            <b>TODO</b>
+            Settings are automatically set when selecting a difficulty but also can be customized. 
+            <ul>
+                <li>Hints</li>
+                <li>Shuffles</li>
+                <li>Slides</li>
+                <li>Timer</li>
+                <li>Undo</li>
+            </ul>
+
+            <h2>Scoring</h2>
+            <b>TODO</b>
+            Scoring is based on how well the player completed the objective given the settings of the game. 
+
+            <h2>Terms</h2>
+            <dl>
+                <dt>Blanks</dt>
+                <dd>a blank tile is not in any set; it has not color or value. On the board, it indicates and empty space.</dd>
+                <dt>Cell</dt>
+                <dd>a cell is one space on the game board. The game board has one space for every tile in the game, including blanks or 90 spaces.</dd>
+                <dt>Row</dt>
+                <dd>a row has 9 cells. A total of 10 rows makes up the game board.</dd>
+                <dt>Set</dt>
+                <dd>a set of tiles all of the same color. A set will include 27 tiles; 3 sequences of 1 through 9.</dd>
+                <dt>Sequence</dt>
+                <dd>a sequence is comprised of 9 tiles of the same color with the values numbered 1 through 9. The objective of the game is to arrange the tiles into 9 sequences.</dd>
+                <dt>Tiles</dt>
+                <dd>a tile is a game piece in the game. There are 90 tiles total. The player rearranges the tiles to complete the objective of the game.</dd>
+            </dl>
+            
+</body>
