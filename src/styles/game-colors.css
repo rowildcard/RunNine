@@ -23,8 +23,9 @@ body {
     padding-left: 14px;
     padding-right: 14px;
 }
+
 /* Standard BUTTONS --------------- */
-button {
+.button--general {
     background-color: #bad5f7;
     color: #2f3e86;
     border: 2px solid #2f3e86;
@@ -38,16 +39,16 @@ button {
     cursor: pointer;
     border-radius: 12px;
     font-weight: bold;
-    width: 180px;
 }
-button:hover {
+.button--general:hover {
     background-color: #4d7fbd;
     color: #f4f9ff;
 }
-button:active {
+.button--general:active {
     background-color: #bad5f7;
     color: #2f3e86;
 }
+
 /* HOW TO Button modifier */
 .button--how {
     background-color: #bad5f7;
@@ -297,7 +298,7 @@ td.bars:hover { background-color: #ede5d5; }
 /* TABLE BUTTONS modifier*/
 table.buttons {
     border-collapse: separate; 
-    background-color: #ffffff;
+    background-color: #444;
     empty-cells: show;
     padding: 20px;
     margin: 0 auto;
@@ -312,7 +313,7 @@ td.buttons {
     border: none;
     cursor: pointer;
     background-color: #fff;
-    width: 110px;
+    width: 120px;
 }
 td.buttons-hint {
     vertical-align: middle;
