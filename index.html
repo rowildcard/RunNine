@@ -10,25 +10,28 @@
     <h1>\ \ \ . . Run Nine . . / / /</h1>
 
     <div class="container">
-        <button class="button--start" id="start-button" onclick="window.location.replace('./src/events/build-game/build-game-board.html')">
-            Start Game
-        </button>
+        <button class="button--how" onclick="window.open('./src/events/how-to/how-to-play.html', '_blank', 'noopener,noreferrer')">How to play</button>
     </div>
     <br>
     <hr>
     <!-- DIFFICULTY RADIO BUTTONS -->
     <div>
         <h2>Difficulty Level</h2>
-        <form>
-            <input type="radio" id="easy" name="difficulty-group" value="0">
-            <label for="easy">Easy</label><br>
+        <div style="display: flex; align-items: center; gap: 160px;">
+            <form>
+                <input type="radio" id="easy" name="difficulty-group" value="0">
+                <label for="easy">Easy</label><br>
 
-            <input type="radio" id="normal" name="difficulty-group" value="1" checked>
-            <label for="normal">Normal <em>(default)</em></label><br>
+                <input type="radio" id="normal" name="difficulty-group" value="1" checked>
+                <label for="normal">Normal <em>(default)</em></label><br>
 
-            <input type="radio" id="hard" name="difficulty-group" value="2">
-            <label for="hard">Hard</label>
-        </form>
+                <input type="radio" id="hard" name="difficulty-group" value="2">
+                <label for="hard">Hard</label>
+            </form>
+            <button class="button--start" id="start-button" onclick="window.location.replace('./src/events/build-game/build-game-board.html')">
+                Start Game
+            </button>
+        </div>
     </div>
     <br>
     <hr>
