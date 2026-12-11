@@ -38,16 +38,18 @@ function buildGameTiles(testing) {
     let tiles = [];
 
     if(!testing) {
+        // Add colored tiles...
         for(let i = 0; i < con.setColors.length; i++) { // assign the tile color...
-            for(let j = 0; j < con.numSequencesInSet; j++) { // ...for each set
+            for(let j = 0; j < con.numOfSets; j++) { // ...for each set
                 for(let x = 0; x < con.numColsOnBoard; x++) { // assign the tile value
-                    let tileObj = new Tile(con.setColors[i], x+1, con.cellState.none, );
+                    let tileObj = new Tile(con.setColors[i], x+1, con.cellState.none, con.tileImages[i,x]);
                     tiles.push(tileObj);
                 }
             }
         }
+        // Add blank tiles...
         for(let y = 0; y < con.numColsOnBoard; y++) { // add the blank tiles
-            let tileObj = new Tile(con.blankTileBackground, con.blankTileValue, con.cellState.none);
+            let tileObj = new Tile(con.blankTileBackground, con.blankTileValue, con.cellState.none, con.blankImage);
             tiles.push(tileObj);
         }
 
