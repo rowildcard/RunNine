@@ -227,6 +227,12 @@ p {
     border-radius: 50%;
     transition: 0.3s;
 }
+/* Tile images          */
+image.tile {
+    width: 30px;
+    height: 30px;
+}
+
 /* - Checked (ON) state */
 input:checked + .slider {
     background-color: #8cacd3;
