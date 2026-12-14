@@ -1,4 +1,4 @@
-import Tile from '../class-tiles.js';
+import Tile from '../class-tile.js';
 import * as con from '../constants.js';
 
 const fragment = document.createDocumentFragment();
@@ -42,7 +42,7 @@ function buildGameTiles(testing) {
         for(let i = 0; i < con.setColors.length; i++) { // assign the tile color...
             for(let j = 0; j < con.numOfSets; j++) { // ...for each set
                 for(let x = 0; x < con.numColsOnBoard; x++) { // assign the tile value
-                    let tileObj = new Tile(con.setColors[i], x+1, con.cellState.none, con.tileImages[i,x]);
+                    let tileObj = new Tile(con.setColors[i], x+1, con.cellState.none, con.setImages[0]);
                     tiles.push(tileObj);
                 }
             }
@@ -178,6 +178,11 @@ function buildGameBoard(tiles) {
                     }
                     td.textContent = tiles[tilesIndex].value;
                     td.style.color = tiles[tilesIndex].color;
+                    td.innerHTML = "<img src=" + tiles[tilesIndex].asset;
+
+                    // Fix: Ensure imagePath has a fallback and the tag is structured correctly
+                    const imagePath = data.imageUrl || 'default.png';
+                    const html = `<img src="${imagePath}" alt="Game Tile">`;
                 }
                 tr.appendChild(td);
                 tilesIndex++;

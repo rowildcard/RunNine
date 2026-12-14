@@ -8,7 +8,7 @@ export default class Tile {
         this.color = color;
         this.value = value;
         this.state = state;
-        this.image = asset;
+        this.asset = asset;
     }
 
     get color() {
@@ -32,7 +32,7 @@ export default class Tile {
     set state(newState) {
         this.#state = newState;
     }
-    set state(newAsset) {
+    set asset(newAsset) {
         this.#asset = newAsset;
     }
 }

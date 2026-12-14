@@ -30,19 +30,23 @@ export const borderColor = Object.freeze({
 
 export const moveInProgress = false;   // Is a tile currently selected. 
 
-// Build an array containing the path to each game piece image. 
+// Build an array containing the path to the image of game piece. 
 const assetsTilesPath = "../assets/tiles/";
 const assetsLogosPath = "../assets/tiles/"
-const setImage = ["tile-blue-", "tile-orange-", "tile-green-"];
+const setColorPath = ["tile-blue-", "tile-orange-", "tile-green-"];
 export const blankImage = assetsTilesPath + "tile-blank-0.jpg";
-// let setImages = [];
-export const tileImages = [];
+let imageArray = []
 
 for (let x = 0; x < numOfSets; x++) {
-    let setImages = [];
-    for (let z = 1; z <= numColsOnBoard; z++) {
-        let pathName = assetsTilesPath + setImage[x] + z + ".jpg";
-        setImages.push(pathName);
+    for (let y = 0; y < numSequencesInSet; y++) {
+        for (let z = 1; z <= numColsOnBoard; z++) {
+            let pathName = assetsTilesPath + setColorPath[x] + z + ".jpg";
+            imageArray.push(pathName);
+        }
     }
-    tileImages.push(setImages);
+}
+export const setImages = imageArray;
+
+for (let i = 0; i < setImages.length; i++) {
+    console.log("tile image at " + i + " is " + setImages[i]);
 }
