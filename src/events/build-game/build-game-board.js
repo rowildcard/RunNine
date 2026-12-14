@@ -36,14 +36,16 @@ function updateSettings() {
 //  - The tiles are created in order but then shuffled before being dealt.
 function buildGameTiles(testing) {
     let tiles = [];
+    let tileIndex = 0;
 
     if(!testing) {
         // Add colored tiles...
         for(let i = 0; i < con.setColors.length; i++) { // assign the tile color...
             for(let j = 0; j < con.numOfSets; j++) { // ...for each set
                 for(let x = 0; x < con.numColsOnBoard; x++) { // assign the tile value
-                    let tileObj = new Tile(con.setColors[i], x+1, con.cellState.none, con.setImages[0]);
+                    let tileObj = new Tile(con.setColors[i], x+1, con.cellState.none, con.setImages[tileIndex]);
                     tiles.push(tileObj);
+                    tileIndex++;
                 }
             }
         }
@@ -178,11 +180,10 @@ function buildGameBoard(tiles) {
                     }
                     td.textContent = tiles[tilesIndex].value;
                     td.style.color = tiles[tilesIndex].color;
-                    td.innerHTML = "<img src=" + tiles[tilesIndex].asset;
 
-                    // Fix: Ensure imagePath has a fallback and the tag is structured correctly
-                    const imagePath = data.imageUrl || 'default.png';
-                    const html = `<img src="${imagePath}" alt="Game Tile">`;
+                    let html = `<img src="${tiles[tilesIndex].asset}" alt="Game Tile">`;
+                    
+                    td.innerHTML = html;
                 }
                 tr.appendChild(td);
                 tilesIndex++;
