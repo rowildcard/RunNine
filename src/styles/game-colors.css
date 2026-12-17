@@ -232,8 +232,8 @@ p {
 .image--tile {
     display: block;
     margin: 0 auto;
-    width: 30px;
-    height: 30px;
+    width: 34px;
+    height: 34px;
 }
 
 /* - Checked (ON) state */

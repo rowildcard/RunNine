@@ -137,10 +137,8 @@ function buildGameBoard(tiles) {
         return;
     } else {
         for (let r = 0; r < con.numRowsOnBoard; r++) {
-            // Blank row between each row of cells
             previousCellLocked = false;
             let tr = document.createElement("tr");
-            fragment.appendChild(tr);
 
             for (let c = 0; c < con.numColsOnBoard; c++) {
                 let td = document.createElement("td");
@@ -173,14 +171,12 @@ function buildGameBoard(tiles) {
                     else { 
                         previousCellLocked = false; 
                     }
-
-                    td.textContent = tiles[tilesIndex].value;
-                    // td.style.color = tiles[tilesIndex].color;
-
-                    let html = `<img class="image--tile" src="${tiles[tilesIndex].asset}" alt="Game Tile">`;
-                    console.log("html = " + html);
-                    td.innerHTML = html;
                 }
+                td.textContent = tiles[tilesIndex].value;
+
+                let html = `<img class="image--tile" src="${tiles[tilesIndex].asset}" alt="Game Tile">`;
+                console.log("html = " + html);
+                td.innerHTML = html;
                 tr.appendChild(td);
                 tilesIndex++;
             }
