@@ -181,8 +181,8 @@ function buildGameBoard(tiles) {
                     td.textContent = tiles[tilesIndex].value;
                     td.style.color = tiles[tilesIndex].color;
 
-                    let html = `<img src="${tiles[tilesIndex].asset}" alt="Game Tile">`;
-                    
+                    let html = `<img class="image--tile" src="${tiles[tilesIndex].asset}" alt="Game Tile">`;
+                    console.log("html = " + html);
                     td.innerHTML = html;
                 }
                 tr.appendChild(td);

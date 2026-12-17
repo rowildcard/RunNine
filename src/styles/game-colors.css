@@ -181,17 +181,18 @@ h3 {
     color: #8cacd3;
     font-family: Arial, sans-serif;
 }
+.inline-group {
+  display: flex;
+  align-items: center; /* Vertically aligns the button with text/inputs */
+  gap: 8px;            /* Adds clean spacing between items */
+}
 p {
     color: #2f3e86;
     font-size: 16px;
     line-height: 1.5;
     font-family: Arial, sans-serif;
 }
-.inline-group {
-  display: flex;
-  align-items: center; /* Vertically aligns the button with text/inputs */
-  gap: 8px;            /* Adds clean spacing between items */
-}
+
 /* TOGGLE ------------------------- */
 .switch {
     position: relative;
@@ -228,7 +229,9 @@ p {
     transition: 0.3s;
 }
 /* Tile images          */
-image.tile {
+.image--tile {
+    display: block;
+    margin: 0 auto;
     width: 30px;
     height: 30px;
 }
@@ -258,12 +261,11 @@ table {
 }
 tr {
     height: 20px;
-    background-color: #005249;
 }
 td {
     width: 50px;
     height: 50px;
-    border: 2px solid #ccc;
+    /* border: 2px solid #ccc; */
     text-align: center;
     vertical-align: middle;
     cursor: pointer;
@@ -278,7 +280,7 @@ td.bars:hover { background-color: #ede5d5; }
 table.board {
     border-collapse: separate; 
     border-spacing: 5px 20px;
-    background-color: #f4f9ff;
+    background-color: #ccc;
     empty-cells: show;
     padding: 5px;
     margin: 0 auto;
@@ -294,11 +296,10 @@ table.board:tr {
 table.board:td {
     width: 50px;
     height: 50px;
-    border: 2px solid #ccc;
     text-align: center;
     vertical-align: middle;
     cursor: pointer;
-    background-color: #fff;
+    background-color: #f4f9ff;
 }
 td.bars:hover { background-color: #ede5d5; }
 
@@ -361,12 +362,3 @@ td.howto {
     border: 2px auto;
     padding: 6px;
 }
-/* td.howto-hint {
-    vertical-align: middle;
-    color: #2f3e86;
-    text-align: left;
-    background-color: #fff;
-    width: 60px;
-    font-size: 14px;
-    font-weight: bold;
-} */
