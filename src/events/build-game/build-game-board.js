@@ -6,6 +6,7 @@ const table = document.getElementById("table-container");
 
 // TODO: a temporary parameter to build the game with test data instead of a random deal.
 let useTestData = false;
+let selectedTileIndex = -1; // no tile is currently selected
 
 // ==========================================================
 //                     Setup the game
@@ -154,13 +155,11 @@ function buildGameBoard(tiles) {
                         if (c == 0) { 
                             previousColor = tiles[tilesIndex].color;
                             previousCellLocked = true; 
-                            lockTile(td);
-                            tiles[tilesIndex].state = con.cellState.locked;
+                            lockTile(td, tiles[tilesIndex]);
                         }
                         else {
                             if ((previousCellLocked) && (tiles[tilesIndex].color == previousColor)) {
-                                lockTile(td);
-                                tiles[tilesIndex].state = con.cellState.locked;
+                                lockTile(td, tiles[tilesIndex]);
                             }
                             else {
                                 previousCellLocked = false;
@@ -174,7 +173,7 @@ function buildGameBoard(tiles) {
                 }
                 td.textContent = tiles[tilesIndex].value;
 
-                let html = `<img class="image--tile" src="${tiles[tilesIndex].asset}" alt="Game Tile">`;
+                let html = `<img class="image--tile" src="${tiles[tilesIndex].asset}" draggable="${!previousCellLocked}" alt="Game Tile">`;
                 console.log("html = " + html);
                 td.innerHTML = html;
                 tr.appendChild(td);
@@ -204,13 +203,6 @@ function buildGameBoard(tiles) {
 function processCellClick(cell, tiles) {
     const index = cell.dataset.index;
     const tile = tiles[index];
-    let selectedTileIndex = -1;     // No tile is selected.
-
-    // This is test code to see what the "hint" border color looks like.
-    if (tile.value == 2) {
-        highlightTile(cell, con.borderColor.hint);
-        return;
-    }
 
     // If the tile is already selected, deselect it.
     if (tile.state === con.cellState.selected) {
@@ -251,10 +243,11 @@ function processCellClick(cell, tiles) {
 
 // Lock a tile in place
 //  - A tile is locked when it is placed correctly in sequence. 
-function lockTile(cell) {
+function lockTile(cell, tile) {
     highlightTile(cell, con.borderColor.locked);
     cell.classList.add("locked");
     cell.style.cursor = "not-allowed";
+    tile.state = con.cellState.locked;
 }
 
 // Highlight a table cell.
