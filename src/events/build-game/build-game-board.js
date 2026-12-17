@@ -137,10 +137,8 @@ function buildGameBoard(tiles) {
         return;
     } else {
         for (let r = 0; r < con.numRowsOnBoard; r++) {
-            // Blank row between each row of cells
             previousCellLocked = false;
             let tr = document.createElement("tr");
-            fragment.appendChild(tr);
 
             for (let c = 0; c < con.numColsOnBoard; c++) {
                 let td = document.createElement("td");
@@ -148,12 +146,10 @@ function buildGameBoard(tiles) {
                 td.dataset.col = c;
                 td.dataset.index = tilesIndex;
                 
-                // If the tile is blank...
-                if (tiles[tilesIndex].value === con.blankTileValue) {
-                    td.style.backgroundColor = con.blankTileBackground;
                 // If the tile is NOT blank...
-                } else {
-                    // Check for locks ---
+                if (tiles[tilesIndex].value != con.blankTileValue) {
+
+                    // Check for locks --------------------------
                     if ((c+1) == tiles[tilesIndex].value) {
                         if (c == 0) { 
                             previousColor = tiles[tilesIndex].color;
@@ -172,19 +168,15 @@ function buildGameBoard(tiles) {
                             }
                         }
                     }
-                    else { previousCellLocked = false; }
-
-                    if (!previousCellLocked) {
-                        td.style.backgroundColor = con.setTileBackground;
-
+                    else { 
+                        previousCellLocked = false; 
                     }
-                    td.textContent = tiles[tilesIndex].value;
-                    td.style.color = tiles[tilesIndex].color;
-
-                    let html = `<img src="${tiles[tilesIndex].asset}" alt="Game Tile">`;
-                    
-                    td.innerHTML = html;
                 }
+                td.textContent = tiles[tilesIndex].value;
+
+                let html = `<img class="image--tile" src="${tiles[tilesIndex].asset}" alt="Game Tile">`;
+                console.log("html = " + html);
+                td.innerHTML = html;
                 tr.appendChild(td);
                 tilesIndex++;
             }
@@ -263,7 +255,6 @@ function lockTile(cell) {
     highlightTile(cell, con.borderColor.locked);
     cell.classList.add("locked");
     cell.style.cursor = "not-allowed";
-    cell.style.backgroundColor = "#f4f9ff";
 }
 
 // Highlight a table cell.
