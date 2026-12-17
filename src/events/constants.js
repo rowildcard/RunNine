@@ -28,6 +28,11 @@ export const borderColor = Object.freeze({
 
 export const moveInProgress = false;   // Is a tile currently selected. 
 
+export const zoneIs = Object.freeze({
+    drop: "drop-zone",
+    doNotDrop: "do-not-drop"
+})
+
 // Build an array containing the path to each game piece image. 
 const assetsTilesPath = "../../assets/tiles/";
 const setColorPath = ["tile-blue-", "tile-orange-", "tile-green-"];
