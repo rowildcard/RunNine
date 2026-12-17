@@ -6,8 +6,6 @@ export const numRowsOnBoard = 10;
 export const setColors = ["#f9633b", "#6b8f3a", "#0086bb"];
 export const numOfSets = 3;
 export const numSequencesInSet = 3;
-export const setTileBackground = "#ffffff";
-export const blankTileBackground = "#ede5d5";
 export const blankTileValue = -1;
 
 export const cellState = Object.freeze({
@@ -32,7 +30,6 @@ export const moveInProgress = false;   // Is a tile currently selected.
 
 // Build an array containing the path to each game piece image. 
 const assetsTilesPath = "../../assets/tiles/";
-const assetsLogosPath = "../../assets/tiles/"
 const setColorPath = ["tile-blue-", "tile-orange-", "tile-green-"];
 export const blankImage = assetsTilesPath + "tile-blank-0.jpg";
 let imageArray = []

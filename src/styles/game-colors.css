@@ -279,7 +279,7 @@ td.bars:hover { background-color: #ede5d5; }
 /* TABLE GAME BOARD modifier */
 table.board {
     border-collapse: separate; 
-    border-spacing: 5px 20px;
+    border-spacing: 5px 30px;
     background-color: #ccc;
     empty-cells: show;
     padding: 5px;
