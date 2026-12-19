@@ -1,3 +1,5 @@
+import { settings } from './events/obj-settings.js';
+
 console.log("---> app.js");
 
 const difficultyLevel = Object.freeze({
@@ -46,3 +48,25 @@ document.getElementById("hard-timer").textContent = `${hardSettings.timerLimit}-
 document.getElementById("easy-undos").textContent = `${easySettings.numOfUndos} undos, max`;
 document.getElementById("normal-undos").textContent = `${normalSettings.numOfUndos} undos, max`;
 document.getElementById("hard-undos").textContent = `${hardSettings.numOfUndos} undos, max`; 
+
+//
+// EVENT: Start button
+//
+document.getElementById("start-button").addEventListener("click", (e) => {
+    e.preventDefault();
+
+    // settings.userHintSetting = document.querySelector('input[name="shuffle-group"]:checked')?.value;
+    settings.userHintSetting = true;
+    settings.userShuffleSetting = document.querySelector('input[name="shuffle-group"]:checked')?.value;
+    settings.userSlideSetting = document.querySelector('input[name="slide-group"]:checked')?.value;
+    settings.userTimerSetting = document.querySelector('input[name="timer-group"]:checked')?.value;
+    settings.userUndoSetting = document.querySelector('input[name="undo-group"]:checked')?.value;
+
+    console.log("shuffle selected = " + settings.userShuffleSetting);
+    console.log("shuffle selected = " + settings.userSlideSetting);
+    console.log("shuffle selected = " + settings.userTimerSetting);
+    console.log("shuffle selected = " + settings.userUndoSetting);
+
+    // 4. replace page with build-game-board.html
+});
+

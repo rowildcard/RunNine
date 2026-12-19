@@ -28,7 +28,7 @@
                 <input type="radio" id="hard" name="difficulty-group" value="2">
                 <label for="hard">Hard</label>
             </form>
-            <button class="button--start" id="start-button" onclick="window.location.replace('./src/events/build-game/build-game-board.html')">
+            <button class="button--start" id="start-button">
                 Start Game
             </button>
         </div>
@@ -67,13 +67,13 @@
                 </form>
             <h3>Timer</h3>
                 <form>
-                    <input type="radio" id="easy" name="timer-group" value="7600">
+                    <input type="radio" id="easy" name="timer-group" value="60">
                     <label for="easy"><span id="easy-timer">0</span></label><br>
 
-                    <input type="radio" id="normal" name="timer-group" value="3600" checked>
+                    <input type="radio" id="normal" name="timer-group" value="30" checked>
                     <label for="normal"><span id="normal-timer">0</span>&nbsp;<em>(default)</em></label><br>
 
-                    <input type="radio" id="hard" name="timer-group" value="1800">
+                    <input type="radio" id="hard" name="timer-group" value="15">
                     <label for="hard"><span id="hard-timer">0</span></label>
                 </form>
             <h3>Undos</h3>
@@ -88,5 +88,5 @@
                     <label for="hard"><span id="hard-undos">0</span></label>
                 </form>
     </div>
-    <script src="./src/app.js"></script>
+    <script type="module" src="./src/app.js"></script>
 </body>
