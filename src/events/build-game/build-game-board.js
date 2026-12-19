@@ -1,4 +1,5 @@
 import Tile from '../class-tile.js';
+import { settings } from '../obj-settings.js';
 import * as con from '../constants.js';
 
 const fragment = document.createDocumentFragment();
