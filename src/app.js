@@ -1,5 +1,3 @@
-import { settings } from './events/obj-settings.js';
-
 const difficultyLevel = Object.freeze({
     easy: "easy",
     medium: "medium",
