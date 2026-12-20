@@ -1,10 +1,3 @@
-// All about Settings -----
-// export let userHintSettings = normalSettings;
-// export let userShuffleSetting = normalSettings;
-// export let userSlideSetting = normalSettings;
-// export let userTimerSetting = normalSettings;
-// export let userUndoSetting = normalSettings;
-
 //
 // All about the game board -----
 //

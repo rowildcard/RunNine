@@ -1,4 +1,5 @@
 import Tile from '../class-tile.js';
+import { settings } from '../obj-settings.js';
 import * as con from '../constants.js';
 
 const fragment = document.createDocumentFragment();
@@ -28,9 +29,34 @@ buildGameTiles(useTestData);
 
 // METHODS ---------
 
-// TODO: Update the button settings on the board with the user's preferences. 
 // Add user's settings to the game board. 
 function updateSettings() {
+    // get user settings from local storage
+    const hintSetting = localStorage.getItem("hintSetting");
+    const shuffleSetting = localStorage.getItem("shuffleSetting");
+    const slideSetting = localStorage.getItem("slideSetting");
+    const timerSetting = localStorage.getItem("timerSetting");
+    const undoSetting = localStorage.getItem("undoSetting");
+
+    const toggle = document.getElementById('hint-group');
+    // In localStorage hintSetting is probably being saved as a string and not bool.
+    toggle.checked = (hintSetting === true || hintSetting === 'true');
+
+    if(shuffleSetting == 1) {
+        document.getElementById("shuffle-count").textContent = `${shuffleSetting} Shuffle`;
+    } else {
+        document.getElementById("shuffle-count").textContent = `${shuffleSetting} Shuffles`;
+    }
+    if(slideSetting == 1) {
+        document.getElementById("slide-count").textContent = `${slideSetting} Slide`;
+    } else {
+        document.getElementById("slide-count").textContent = `${slideSetting} Slides`;
+    }
+    if(undoSetting == 1) {
+        document.getElementById("undo-count").textContent = `${undoSetting} Undo`;
+    } else {
+        document.getElementById("undo-count").textContent = `${undoSetting} Undos`;
+    }
 }
 
 // Build the game tiles.
