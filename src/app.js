@@ -6,67 +6,84 @@ const difficultyLevel = Object.freeze({
     hard: "hard"
 });
 
-// let difficulty = localStorage.getItem('difficulty');
-// let showHints = true;
+const easyIndex = 0;
+const normalIndex = 1;
+const hardIndex = 2;
 
-class GameSettings {
-    constructor(showHints, numOfShuffles, numOfSlides, timerLimit, numOfUndos) {
-        this.showHints = showHints;
-        this.numOfShuffles = numOfShuffles;
-        this.numOfSlides = numOfSlides;
-        this.timerLimit = timerLimit;
-        this.numOfUndos = numOfUndos;
-    }
-}
+const hintOptions = [true, true, false];
+const shuffleOptions = [3, 2, 1];
+const slideOptions = [5, 2, 1];
+const timerOptions = [60, 30, 15];
+const undoOptions = [10, 5, 2];
 
-const easySettings = new GameSettings(true, 3, 5, 60, 10);
-const normalSettings = new GameSettings(true, 2, 2, 30, 5);
-const hardSettings = new GameSettings(false, 1, 1, 15, 2);
-let customSettings = normalSettings;
-
+// -------------------------------------------
+// Iinitialize the Settings on the Home Page
+// -------------------------------------------
 // Hints
 document.getElementById("hints-status").textContent = `On`;
 
 // Shuffles
-document.getElementById("easy-shuffles").textContent = `${easySettings.numOfShuffles} shuffles, max`;
-document.getElementById("normal-shuffles").textContent = `${normalSettings.numOfShuffles} shuffles, max`;
-document.getElementById("hard-shuffles").textContent = `${hardSettings.numOfShuffles} shuffle, max`;
+let e = document.getElementById("easy-shuffle-input");
+e.value = shuffleOptions[easyIndex];
+e = document.getElementById("normal-shuffle-input");
+e.value = shuffleOptions[normalIndex];
+e = document.getElementById("hard-shuffle-input");
+e.value = shuffleOptions[hardIndex];
+
+document.getElementById("easy-shuffle-label").textContent = `${shuffleOptions[easyIndex]} shuffles, max`;
+document.getElementById("normal-shuffle-label").textContent = `${shuffleOptions[normalIndex]} shuffles, max`;
+document.getElementById("hard-shuffle-label").textContent = `${shuffleOptions[hardIndex]} shuffle, max`;
 
 // Slides
-document.getElementById("easy-slides").textContent = `${easySettings.numOfSlides} slides, max`; 
-document.getElementById("normal-slides").textContent = `${normalSettings.numOfSlides} slides, max`;
-document.getElementById("hard-slides").textContent = `${hardSettings.numOfSlides} slide, max`;
+document.getElementById("easy-slide-input").value = slideOptions[easyIndex];
+document.getElementById("normal-slide-input").value = slideOptions[normalIndex];
+document.getElementById("hard-slide-input").value = slideOptions[hardIndex];
+
+document.getElementById("easy-slide-label").textContent = `${slideOptions[easyIndex]} slides, max`; 
+document.getElementById("normal-slide-label").textContent = `${slideOptions[normalIndex]} slides, max`;
+document.getElementById("hard-slide-label").textContent = `${slideOptions[hardIndex]} slide, max`;
 
 // Timer
-document.getElementById("easy-timer").textContent = `${easySettings.timerLimit}-minute time limit`;
-document.getElementById("normal-timer").textContent = `${normalSettings.timerLimit}-minute time limit`;
-document.getElementById("hard-timer").textContent = `${hardSettings.timerLimit}-minute time limit`;
+document.getElementById("easy-timer-input").value = timerOptions[easyIndex];
+document.getElementById("normal-timer-input").value = timerOptions[normalIndex];
+document.getElementById("hard-timer-input").value = timerOptions[hardIndex];
+
+document.getElementById("easy-timer-label").textContent = `${timerOptions[easyIndex]}-minute time limit`;
+document.getElementById("normal-timer-label").textContent = `${timerOptions[normalIndex]}-minute time limit`;
+document.getElementById("hard-timer-label").textContent = `${timerOptions[hardIndex]}-minute time limit`;
 
 // Undos
-document.getElementById("easy-undos").textContent = `${easySettings.numOfUndos} undos, max`;
-document.getElementById("normal-undos").textContent = `${normalSettings.numOfUndos} undos, max`;
-document.getElementById("hard-undos").textContent = `${hardSettings.numOfUndos} undos, max`; 
+document.getElementById("easy-undo-input").value = undoOptions[easyIndex];
+document.getElementById("normal-undo-input").value = undoOptions[normalIndex];
+document.getElementById("hard-undo-input").value = undoOptions[hardIndex];
+
+document.getElementById("easy-undo-label").textContent = `${undoOptions[easyIndex]} undos, max`;
+document.getElementById("normal-undo-label").textContent = `${undoOptions[normalIndex]} undos, max`;
+document.getElementById("hard-undo-label").textContent = `${undoOptions[hardIndex]} undos, max`; 
 
 //
 // EVENT: Start button
+//   - get the player's game settings
+//   - open the game board
 //
 document.getElementById("start-button").addEventListener("click", (e) => {
     e.preventDefault();
 
+    // Get the user's selections
     const toggle = document.getElementById('hint-group');
-    settings.userHintSetting = toggle.checked;
+    const hintSetting = toggle.checked;
+    const shuffleChoice = document.querySelector('input[name="shuffle-group"]:checked')?.value;
+    const slideChoice = document.querySelector('input[name="slide-group"]:checked')?.value;
+    const timerChoice = document.querySelector('input[name="timer-group"]:checked')?.value;
+    const undoChoice = document.querySelector('input[name="undo-group"]:checked')?.value;
 
-    settings.userShuffleSetting = document.querySelector('input[name="shuffle-group"]:checked')?.value;
-    settings.userSlideSetting = document.querySelector('input[name="slide-group"]:checked')?.value;
-    settings.userTimerSetting = document.querySelector('input[name="timer-group"]:checked')?.value;
-    settings.userUndoSetting = document.querySelector('input[name="undo-group"]:checked')?.value;
+    // Save the user's choices to localStorage
+    localStorage.setItem("hintSetting", hintSetting);
+    localStorage.setItem("shuffleSetting", shuffleChoice);
+    localStorage.setItem("slideSetting", slideChoice);
+    localStorage.setItem("timerSetting", timerChoice);
+    localStorage.setItem("undoSetting", undoChoice);
 
-    console.log("hint selected = " + settings.userHintSetting);
-    console.log("shuffle selected = " + settings.userShuffleSetting);
-    console.log("slide selected = " + settings.userSlideSetting);
-    console.log("Timer selected = " + settings.userTimerSetting);
-    console.log("Undo selected = " + settings.userUndoSetting);
-
-    // 4. replace page with build-game-board.html
+    // Build the game board page
+    window.location.replace('./src/events/build-game/build-game-board.html');
 });
-
