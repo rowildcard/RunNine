@@ -159,13 +159,13 @@ function shuffleGameTiles(tiles) {
 //  - Each cell will be dealt a tile from the tiles array. 
 function buildGameBoard(tiles) {
     let tilesIndex = 0;
-
-    if (tiles.length !== con.numColsOnBoard * con.numRowsOnBoard) {
-        console.error("Error:buildGameBoard: The number of tiles does not match the number of cells on the board. Length of tiles: " + tiles.length + ", expected: " + (con.numColsOnBoard * con.numRowsOnBoard));
-        return;
-    } else {
+    // ---------------------------------------------------------------------------------
+    // if the game pieces were created correctly, proceed with building the game board.
+    // ---------------------------------------------------------------------------------
+    if (tiles.length == con.numColsOnBoard * con.numRowsOnBoard) {
         for (let r = 0; r < con.numRowsOnBoard; r++) {
-            unlockTile();
+            unlockTile();   // initialize the lock flags
+
             let tr = document.createElement("tr");
 
             for (let c = 0; c < con.numColsOnBoard; c++) {
@@ -173,19 +173,23 @@ function buildGameBoard(tiles) {
                 td.dataset.row = r;
                 td.dataset.col = c;
                 td.dataset.index = tilesIndex;
+                td.textContent = tiles[tilesIndex].value;
                 
                 // If the tile is NOT blank...
                 if (tiles[tilesIndex].value != con.blankTileValue) {
 
                     // Check for locks --------------------------
+                    //   - If the tile value falls into sequence to the previous tile...
                     if ((c+1) == tiles[tilesIndex].value) {
                         if (c == 0) { 
                             lockTile(td, tiles[tilesIndex]);
                         }
                         else {
+                            // ...AND the tile color matches the previous tile... lock the tile.
                             if ((previousCellLocked) && (tiles[tilesIndex].color == previousColor)) {
                                 lockTile(td, tiles[tilesIndex]);
                             }
+                            // ...otherwise, the lock ends.
                             else {
                                 unlockTile();
                             }
@@ -195,9 +199,8 @@ function buildGameBoard(tiles) {
                         unlockTile();
                     }
                 }
-                td.textContent = tiles[tilesIndex].value;
 
-                let html = `<img class="image--tile" id="${dropZone}" src="${tiles[tilesIndex].asset}" draggable="${!previousCellLocked}" alt="Game Tile">`;
+                let html = `<img class="image--tile" data-img="${tilesIndex}" id="${dropZone}" src="${tiles[tilesIndex].asset}" draggable="${!previousCellLocked}" alt="Game Tile">`;
                 console.log("html = " + html);
                 td.innerHTML = html;
                 tr.appendChild(td);
@@ -207,7 +210,8 @@ function buildGameBoard(tiles) {
         }
         table.appendChild(fragment);
 
-        // If a cell is clicked, highlight it.
+        // LISTEN: Click
+        // - If a cell is clicked, highlight it.
         table.addEventListener("click", (e) => {
             const cell = e.target.closest("td");
             if (!cell || cell.classList.contains("locked")) {
@@ -216,6 +220,31 @@ function buildGameBoard(tiles) {
                 processCellClick(cell, tiles);
             }
         });
+        // - If image is dragged
+        table.addEventListener("dragstart", (e) => {
+            if (e.target.tagName === 'IMG') {
+                let draggedImage = e.target;
+                console.log("dragged image = " + draggedImage.dataset.img);
+            }
+        });
+        // - If image is dragged over
+        table.addEventListener("dragover", (e) => {
+            e.preventDefault();
+        });
+        // - If image is dropped
+        table.addEventListener("drop", (e) => {
+            e.preventDefault();
+            if (e.target.tagName === 'IMG') {
+                let targetImage = e.target;
+                if (targetImage.id == con.zoneIs.drop) {
+                    console.log("drop location = " + targetImage.dataset.img);
+                }
+            }
+        });
+    // ... else build-game-tiles() FAILED.
+    } else {
+        console.error("Error:buildGameBoard: The number of tiles does not match the number of cells on the board. Length of tiles: " + tiles.length + ", expected: " + (con.numColsOnBoard * con.numRowsOnBoard));
+        return;
     }
 }
 
