@@ -166,7 +166,6 @@ function buildGameBoard(tiles) {
     } else {
         for (let r = 0; r < con.numRowsOnBoard; r++) {
             unlockTile();
-            // previousCellLocked = false;
             let tr = document.createElement("tr");
 
             for (let c = 0; c < con.numColsOnBoard; c++) {
@@ -181,8 +180,6 @@ function buildGameBoard(tiles) {
                     // Check for locks --------------------------
                     if ((c+1) == tiles[tilesIndex].value) {
                         if (c == 0) { 
-                            // previousColor = tiles[tilesIndex].color;
-                            // previousCellLocked = true; 
                             lockTile(td, tiles[tilesIndex]);
                         }
                         else {
@@ -191,16 +188,11 @@ function buildGameBoard(tiles) {
                             }
                             else {
                                 unlockTile();
-                                // previousCellLocked = false;
-                                // dropZone = con.zoneIs.drop;
-                                // previousColor = "no color";
                             }
                         }
                     }
                     else { 
                         unlockTile();
-                        // previousCellLocked = false; 
-                        // dropZone = con.zoneIs.drop;
                     }
                 }
                 td.textContent = tiles[tilesIndex].value;
@@ -211,8 +203,6 @@ function buildGameBoard(tiles) {
                 tr.appendChild(td);
                 tilesIndex++;
             }
-            // previousCellLocked = false;
-            // dropZone = con.zoneIs.drop;
             fragment.appendChild(tr);
         }
         table.appendChild(fragment);
@@ -256,23 +246,6 @@ function processCellClick(cell, tiles) {
         selectedTileIndex = index; // Update the selected tile index
     }
 }
-
-// I need to figure out an intuitive move process for the player since I'm not using drag and drop.
-//
-// Determine which action to perform for a cell click event.
-//
-// If(moveInProgress) { 
-//      if (validMove(one of the tiles selected is blank)) { 
-//          moveTile();    
-//          unhighlightTile(all); 
-//          moveInProgress = false; 
-//          disable Move button;} 
-//      else { 
-//          moveInProgress = true; 
-//          highlightTile(); 
-//          enable Move button; }
-// else {
-//      highlightTile();}
 
 // Lock a tile in place
 //  - A tile is locked when it is placed correctly in sequence. 
