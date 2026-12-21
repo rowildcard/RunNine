@@ -41,17 +41,17 @@ function updateSettings() {
     // In localStorage hintSetting is probably being saved as a string and not bool.
     toggle.checked = (hintSetting === true || hintSetting === 'true');
 
-    if(shuffleSetting == 1) {
+    if (shuffleSetting == 1) {
         document.getElementById("shuffle-count").textContent = `${shuffleSetting} Shuffle`;
     } else {
         document.getElementById("shuffle-count").textContent = `${shuffleSetting} Shuffles`;
     }
-    if(slideSetting == 1) {
+    if (slideSetting == 1) {
         document.getElementById("slide-count").textContent = `${slideSetting} Slide`;
     } else {
         document.getElementById("slide-count").textContent = `${slideSetting} Slides`;
     }
-    if(undoSetting == 1) {
+    if (undoSetting == 1) {
         document.getElementById("undo-count").textContent = `${undoSetting} Undo`;
     } else {
         document.getElementById("undo-count").textContent = `${undoSetting} Undos`;
@@ -67,11 +67,11 @@ function buildGameTiles(testing) {
     let tiles = [];
     let tileIndex = 0;
 
-    if(!testing) {
+    if (!testing) {
         // Add colored tiles...
-        for(let i = 0; i < con.setColors.length; i++) { // assign the tile color...
-            for(let j = 0; j < con.numOfSets; j++) { // ...for each set
-                for(let x = 0; x < con.numColsOnBoard; x++) { // assign the tile value
+        for (let i = 0; i < con.setColors.length; i++) { // assign the tile color...
+            for (let j = 0; j < con.numOfSets; j++) { // ...for each set
+                for (let x = 0; x < con.numColsOnBoard; x++) { // assign the tile value
                     let tileObj = new Tile(con.setColors[i], x+1, con.cellState.none, con.setImages[tileIndex]);
                     tiles.push(tileObj);
                     tileIndex++;
@@ -79,7 +79,7 @@ function buildGameTiles(testing) {
             }
         }
         // Add blank tiles...
-        for(let y = 0; y < con.numColsOnBoard; y++) { // add the blank tiles
+        for (let y = 0; y < con.numColsOnBoard; y++) { // add the blank tiles
             let tileObj = new Tile(con.blankTileBackground, con.blankTileValue, con.cellState.none, con.blankImage);
             tiles.push(tileObj);
         }
@@ -92,13 +92,11 @@ function buildGameTiles(testing) {
             if (!testing) {
                 buildGameBoard(shuffleGameTiles(tiles));
             }
-            else {
-                buildGameBoard(tiles);
+            else { buildGameBoard(tiles);
             }
         }
     }
-    else { 
-        buildTestTiles(); 
+    else { buildTestTiles(); 
     }
 }
 
@@ -118,7 +116,7 @@ function buildTestTiles() {
     let tiles8 = new Tile("#0086bb", 9, 0, "../../assets/tiles/tile-green-9.jpg");
     let tiles = [];
 
-    for(let i = 0; i < con.numRowsOnBoard; i++) {
+    for (let i = 0; i < con.numRowsOnBoard; i++) {
         tiles.push(tiles0);
         tiles.push(tiles1);
         tiles.push(tiles2);
@@ -159,6 +157,8 @@ function shuffleGameTiles(tiles) {
 //  - Each cell will be dealt a tile from the tiles array. 
 function buildGameBoard(tiles) {
     let tilesIndex = 0;
+    let draggedImage = null;
+    let targetImage = null;
     // ---------------------------------------------------------------------------------
     // if the game pieces were created correctly, proceed with building the game board.
     // ---------------------------------------------------------------------------------
@@ -190,13 +190,11 @@ function buildGameBoard(tiles) {
                                 lockTile(td, tiles[tilesIndex]);
                             }
                             // ...otherwise, the lock ends.
-                            else {
-                                unlockTile();
+                            else { unlockTile();
                             }
                         }
                     }
-                    else { 
-                        unlockTile();
+                    else { unlockTile();
                     }
                 }
 
@@ -223,7 +221,7 @@ function buildGameBoard(tiles) {
         // - If image is dragged
         table.addEventListener("dragstart", (e) => {
             if (e.target.tagName === 'IMG') {
-                let draggedImage = e.target;
+                draggedImage = e.target;
                 console.log("dragged image = " + draggedImage.dataset.img);
             }
         });
@@ -235,9 +233,15 @@ function buildGameBoard(tiles) {
         table.addEventListener("drop", (e) => {
             e.preventDefault();
             if (e.target.tagName === 'IMG') {
-                let targetImage = e.target;
+                targetImage = e.target;
                 if (targetImage.id == con.zoneIs.drop) {
                     console.log("drop location = " + targetImage.dataset.img);
+                    // switchTiles(draggedImage, targetImage) {
+                    //  let i = targetImage.dataset.index;
+                    //  let j = draggedImage.dataset.index;
+                    //  let temp = tiles[j];
+                    //  tiles[j] = tiles[i];
+                    //  tiles[i] = temp;
                 }
             }
         });
