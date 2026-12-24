@@ -21,21 +21,25 @@
                     </label>
                 </td>
                 <td class="buttons">
-                    <button class="button--general" id="shuffle-button" onclick="shuffleBoard()">
+                    <script src="../../events/shuffle-tiles/shuffle-tiles.js"></script>
+                    <button class="button--general" id="shuffle-button" onclick="shuffleTiles()">
                         <span id="shuffle-count">0</span>
                     </button>
                 </td>
                 <td class="buttons">
+                    <script src="../../events/slide-tiles/slide-tiles.js"></script>
                     <button class="button--general" id="slide-button" onclick="slideTiles()">
                         <span id="slide-count">0</span>
                     </button>
                 </td>
                 <td class="buttons">
+                    <script src="../../events/undo-move/undo-move.js"></script>
                     <button class="button--general" id="undo-button" onclick="undoLastMove()">
                         <span id="undo-count">0</span>
                     </button>
                 </td>
                 <td class="buttons">
+                    <script src="../../events/clear-all-highlights/clear-all-highlights.js"></script>
                     <button class="button--general" id="clear-button" onclick="clearAllHighlights()">
                      Clear
                      </button>
