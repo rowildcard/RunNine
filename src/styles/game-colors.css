@@ -27,19 +27,19 @@ body {
 /* Standard BUTTONS --------------- */
 .button--general {
     background-color: #bad5f7;
-    color: #2f3e86;
     border: 2px solid #2f3e86;
+    border-radius: 12px;
+    color: #2f3e86;
+    cursor: pointer;
+    display: inline-block;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 4px 2px;
     padding: 10px 10px;
     text-align: center;
     text-decoration: none;
-    display: inline-block;
-    font-size: 14px;
-    font-family: Arial, sans-serif;
-    margin: 4px 2px;
-    cursor: pointer;
-    border-radius: 12px;
-    font-weight: bold;
-    width: 80px;
+    width: 100px;
 }
 .button--general:hover {
     background-color: #4d7fbd;
@@ -53,18 +53,18 @@ body {
 /* HOW TO Button modifier */
 .button--how {
     background-color: #bad5f7;
-    color: #2f3e86;
     border: 2px solid #2f3e86;
+    border-radius: 12px;
+    color: #2f3e86;
+    cursor: pointer;
+    display: inline-block;
+    font-family: Arial, sans-serif;
     font-size: 20px;
+    font-weight: bold;
+    margin: 4px 2px;
     padding: 10px 10px;
     text-align: center;
     text-decoration: none;
-    display: inline-block;
-    font-family: Arial, sans-serif;
-    margin: 4px 2px;
-    cursor: pointer;
-    border-radius: 12px;
-    font-weight: bold;
     width: 160px;
 }
 .button--how:hover {
@@ -78,18 +78,18 @@ body {
 /* START Button modifier */
 .button--start {
     background-color: #d7f0b4;
-    color: #005249;
     border: 4px solid #005249;
+    border-radius: 12px;
+    color: #005249;
+    cursor: pointer;
+    display: inline-block;
+    font-family: Arial, sans-serif;
     font-size: 20px;
+    font-weight: bold;
+    margin: 4px 2px;
     padding: 10px 10px;
     text-align: center;
     text-decoration: none;
-    display: inline-block;
-    font-family: Arial, sans-serif;
-    margin: 4px 2px;
-    cursor: pointer;
-    border-radius: 12px;
-    font-weight: bold;
     width: 160px;
 }
 .button--start:hover {
@@ -103,18 +103,18 @@ body {
 /* MOVE Button modifier */
 .button--move {
     background-color: #bad5f7;
-    color: #2f3e86;
     border: 2px solid #2f3e86;
+    border-radius: 12px;
+    color: #2f3e86;
+    cursor: pointer;
+    display: inline-block;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 0px 12px;
     padding: 10px 10px;
     text-align: center;
     text-decoration: none;
-    display: inline-block;
-    font-size: 14px;
-    font-family: Arial, sans-serif;
-    margin: 0px 12px;
-    cursor: pointer;
-    border-radius: 12px;
-    font-weight: bold;
     width: 60px;
 }
 .button--move:hover:not(:disabled) {
@@ -126,24 +126,24 @@ body {
     color: #2f3e86;
 }
 .button--move:disabled {
-  background-color: #cccccc;
-  cursor: not-allowed;
+    background-color: #cccccc;
+    cursor: not-allowed;
 }
 /* QUIT Button modifier */
 .button--quit {
     background-color: #f5b9a9;
-    color: #82351f;
     border: 2px solid #82351f;
+    border-radius: 12px;
+    color: #82351f;
+    cursor: pointer;
+    display: inline-block;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    margin: 4px 2px;
     padding: 10px 10px;
     text-align: center;
     text-decoration: none;
-    display: inline-block;
-    font-size: 14px;
-    font-family: Arial, sans-serif;
-    margin: 4px 2px;
-    cursor: pointer;
-    border-radius: 12px;
-    font-weight: bold;
     width: 90px;
 }
 .button--quit:hover {
@@ -182,58 +182,58 @@ h3 {
     font-family: Arial, sans-serif;
 }
 .inline-group {
-  display: flex;
-  align-items: center; /* Vertically aligns the button with text/inputs */
-  gap: 8px;            /* Adds clean spacing between items */
+    align-items: center; /* Vertically aligns the button with text/inputs */
+    display: flex;
+    gap: 8px;            /* Adds clean spacing between items */
 }
 p {
     color: #2f3e86;
+    font-family: Arial, sans-serif;
     font-size: 16px;
     line-height: 1.5;
-    font-family: Arial, sans-serif;
 }
 
 /* TOGGLE ------------------------- */
 .switch {
-    position: relative;
     display: inline-block;
     height: 28px;
+    position: relative;
 }
 /* - Hide the default HTML checkbox */
 .switch input {
+    height: 0;
     opacity: 0;
     width: 0;
-    height: 0;
 }
 /* - The track */
 .slider {
-    position: absolute;
-    cursor: pointer;
-    inset: 0;
     background-color: #ede5d5;
     border-radius: 34px;
+    cursor: pointer;
     height: 24px;
-    width: 50px;
+    inset: 0;
+    position: absolute;
     transition: 0.3s;
+    width: 50px;
 }
 /* - The sliding knob */
 .slider::before {
-    position: absolute;
-    content: "";
-    height: 16px;
-    width: 16px;
-    left: 6px;
-    bottom: 4px;
     background-color: #f4f9ff;
     border-radius: 50%;
+    bottom: 4px;
+    content: "";
+    height: 16px;
+    left: 6px;
+    position: absolute;
     transition: 0.3s;
+    width: 16px;
 }
 /* Tile images          */
 .image--tile {
     display: block;
+    height: 34px;
     margin: 0 auto;
     width: 34px;
-    height: 34px;
 }
 
 /* - Checked (ON) state */
@@ -250,114 +250,114 @@ input:focus-visible + .slider {
 }
 /* Standard TABLE ----------------------- */
 table {
+    background-color: #ffffff;
     border-collapse: separate; 
     border-spacing: 5px;
-    background-color: #ffffff;
-    empty-cells: show;
-    padding: 0;
-    margin: 0 auto;
-    vertical-align: middle;
     display: inline;
+    empty-cells: show;
+    margin: 0 auto;
+    padding: 0;
+    vertical-align: middle;
 }
 tr {
     height: 20px;
 }
 td {
-    width: 50px;
+    background-color: #f4f9ff;
+    color: #0086bb;
+    cursor: pointer;
+    font-family: sans-serif;
+    font-weight: bold;
     height: 50px;
     text-align: center;
     vertical-align: middle;
-    cursor: pointer;
-    color: #0086bb;
-    background-color: #f4f9ff;
-    font-weight: bold;
-    font-family: sans-serif;
+    width: 50px;
 }
 td.bars:hover { background-color: #ede5d5; }
 
 /* TABLE GAME BOARD modifier */
 table.board {
+    background-color: #ccc;
     border-collapse: separate; 
     border-spacing: 5px 30px;
-    background-color: #ccc;
+    display: inline-table;
     empty-cells: show;
+    font-family: sans-serif;
+    font-size: 28px;
+    font-weight: bold;
     padding: 5px;
     margin: 0 auto;
     vertical-align: middle;
-    display: inline-table;
-    font-size: 28px;
-    font-weight: bold;
-    font-family: sans-serif;
 }
 table.board:tr {
     height: 20px;
 }
 table.board:td {
-    width: 50px;
+    background-color: #f4f9ff;
+    cursor: pointer;
     height: 50px;
     text-align: center;
     vertical-align: middle;
-    cursor: pointer;
-    background-color: #f4f9ff;
+    width: 50px;
 }
 td.bars:hover { background-color: #ede5d5; }
 
 /* TABLE BUTTONS modifier*/
 table.buttons {
+    background-color: #fff;
     border-collapse: separate; 
     border-spacing: 20px 0px;
-    background-color: #fff;
     empty-cells: show;
-    padding: 5px;
     margin: 0 auto;
+    padding: 5px;
     text-align: center;
 }
 tr.buttons {
-    height: 20px;
     background-color: #FFFFFF;
+    height: 20px;
 }
 td.buttons {
-    vertical-align: middle;
+    background-color: #fff;
     border: none;
     cursor: pointer;
-    background-color: #fff;
+    vertical-align: middle;
     width: 120px;
 }
 td.buttons-hint {
-    vertical-align: middle;
-    color: #2f3e86;
-    text-align: left;
-    border: none;
-    cursor: pointer;
     background-color: #fff;
-    width: 60px;
+    border: none;
+    color: #2f3e86;
+    cursor: pointer;
     font-size: 14px;
     font-weight: bold;
+    text-align: left;
+    vertical-align: middle;
+    width: 60px;
 }
 
 /* TABLE BUTTONS modifier*/
 table.howto {
-    border-collapse: collapse;
     background-color: #ffffff;
-    empty-cells: show;
-    margin: 0 auto;
-    text-align: center;
+    border-collapse: collapse;
     border-color: #2f3e86;
-    padding: 0;
+    empty-cells: show;
     font-size: 14px;
+    margin: 0 auto;
+    padding: 0;
+    text-align: center;
 }
 th.howto {
-    height: 30px;
     background-color: #bbb;
     border: 2px solid #2f3e86;
+    height: 30px;
     padding: 6px;
 }
 tr.howto {
-    height: 20px;
     background-color: #FFFFFF;
+    height: 20px;
 }
 td.howto {
-    vertical-align: middle;
     border: 2px auto;
     padding: 6px;
+    vertical-align: middle;
 }

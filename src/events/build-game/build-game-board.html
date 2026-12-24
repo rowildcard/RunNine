@@ -11,7 +11,7 @@
     
     <!-- This table contains a row of buttons above the game board. -->
     <!-- ---------------------------------------------------------- -->
-    <div class="container">
+    <div class="container" draggable="false">
         <table class="buttons" >
             <tr class="buttons">
                 <td class="buttons-hint">&nbsp;&nbsp;Hints<br>
@@ -21,21 +21,25 @@
                     </label>
                 </td>
                 <td class="buttons">
-                    <button class="button--general" id="shuffle-button" onclick="shuffleBoard()">
+                    <script src="../../events/shuffle-tiles/shuffle-tiles.js"></script>
+                    <button class="button--general" id="shuffle-button" onclick="shuffleTiles()">
                         <span id="shuffle-count">0</span>
                     </button>
                 </td>
                 <td class="buttons">
+                    <script src="../../events/slide-tiles/slide-tiles.js"></script>
                     <button class="button--general" id="slide-button" onclick="slideTiles()">
                         <span id="slide-count">0</span>
                     </button>
                 </td>
                 <td class="buttons">
+                    <script src="../../events/undo-move/undo-move.js"></script>
                     <button class="button--general" id="undo-button" onclick="undoLastMove()">
                         <span id="undo-count">0</span>
                     </button>
                 </td>
                 <td class="buttons">
+                    <script src="../../events/clear-all-highlights/clear-all-highlights.js"></script>
                     <button class="button--general" id="clear-button" onclick="clearAllHighlights()">
                      Clear
                      </button>
@@ -52,11 +56,6 @@
     <div class="inline-group">
         <table class="board" id="table-container">
         </table>
-        <span>
-            <button class="button--move" id="move-button" onclick="window.location.replace('./src/events/build-game/build-game-board.html')">
-            Move
-            </button>
-        </span>
     </div>
     <script type="module" src="build-game-board.js"></script>
 </body>
