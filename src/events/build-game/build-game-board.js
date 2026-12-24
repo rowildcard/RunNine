@@ -284,6 +284,12 @@ function processCellClick(cell, tiles) {
         highlightTile(cell, con.borderColor.selected);
         selectedTileIndex = index; // Update the selected tile index
     }
+
+    // Find hints for the selected tile.
+    for (const i of hintIndexes) {
+        const cell = table.querySelector(`td[data-index="${i}"]`);
+        undoTileHighlight(cell);
+    }
     hintIndexes  = findHints(cell.dataset.index, cell.dataset.row, cell.dataset.col, tiles);
 
     if (hintIndexes.length > 0) {
@@ -293,7 +299,7 @@ function processCellClick(cell, tiles) {
             highlightTile(cell, con.borderColor.hint);
         }
     } else {
-        console.log("THERE ARE NO HINTS");
+        console.log("THERE ARE NO HINTS for " + tile.value);
     }
 }
 
@@ -316,6 +322,7 @@ function findHints(selectedIndex, selectedRow, selectedCol, tiles) {
     let hintTiles = [];
     const selectedTileValue = tiles[selectedTileIndex].value;
     const selectedTileColor = tiles[selectedTileIndex].color;
+    const colOneTileIndexes = con.columnIndexes[0];
 
     // If the selected tile is blank...
     if (selectedTileValue == con.blankTileValue) {
@@ -329,24 +336,27 @@ function findHints(selectedIndex, selectedRow, selectedCol, tiles) {
             hintTiles = searchForTile(leftTile.color, leftTile.value + 1, tiles);
         }
     }
-
     // ... the selected tile is not blank.
     else {
         if (selectedTileValue == 1) {
             // See if there are any blank tiles in column 1.
-            const colOne = con.columnIndexes[0];
             for (const blankIndex of blankTileIndexes) {
-                for (const colOneIndex of colOne) {
+                for (const colOneIndex of colOneTileIndexes) {
                     if (blankIndex == colOneIndex) {
                         hintTiles.push(blankIndex);
                     }
                 };
             };
-
         } else {
-            // find blanks following a tile of the same color and value = selectedValue - 1
+            // 1. Find all the tiles of the same color and value = selectedValue - 1
+            let possibleTileIndexes = searchForTile(selectedTileColor, tiles[selectedIndex].value - 1, tiles);
+            for (const possibleIndex of possibleTileIndexes) {
+                // 2. If there is a blank tile following the possible tile AND it's not in column 1, it's a valid hint.
+                if ((blankTileIndexes.includes(possibleIndex + 1)) && (!colOneTileIndexes.includes(possibleIndex + 1))) {
+                    hintTiles.push(possibleIndex + 1);
+                }
+            }
         }
-
     }
     return hintTiles;
 }
