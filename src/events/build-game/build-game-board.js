@@ -348,13 +348,10 @@ function findHints(selectedIndex, selectedRow, selectedCol, tiles) {
                 };
             };
         } else {
-            // 1. Find all the tiles of the same color and value = selectedValue - 1
-            let possibleTileIndexes = searchForTile(selectedTileColor, tiles[selectedIndex].value - 1, tiles);
+            // Find all the tiles of the same color and value = selectedValue + 1
+            let possibleTileIndexes = searchForTile(selectedTileColor, tiles[selectedIndex].value + 1, tiles);
             for (const possibleIndex of possibleTileIndexes) {
-                // 2. If there is a blank tile following the possible tile AND it's not in column 1, it's a valid hint.
-                if ((blankTileIndexes.includes(possibleIndex + 1)) && (!colOneTileIndexes.includes(possibleIndex + 1))) {
-                    hintTiles.push(possibleIndex + 1);
-                }
+                hintTiles.push(possibleIndex);
             }
         }
     }
