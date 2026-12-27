@@ -15,7 +15,8 @@ let toggle = document.getElementById('hint-group');
     // In localStorage hintSetting is probably being saved as a string and not bool.
     toggle.checked = (hintSetting === true || hintSetting === 'true');
 
-let selectedTileIndex = -1;         // no tile is currently selected
+let noTileSelected = -1;
+let selectedTileIndex = noTileSelected;         // no tile is currently selected
 let previousCellLocked = false;
 let previousColor = "#000000";
 let blankTileIndexes = [];
@@ -53,7 +54,6 @@ let useTestData = false;
 //         highlightTile (cell)
 //         undoTileHighlight (cell)
 //         getRowCol (index)
-// bool = isFirstCell (index)
 // 
 // ==========================================================
 //
@@ -307,15 +307,15 @@ function processTileClick(cell, tiles) {
     if (tile.state === con.cellState.selected) {
         tile.state = con.cellState.none;
         undoTileHighlight(cell);
-        selectedTileIndex = -1; // Reset the selected tile index
+        selectedTileIndex = noTileSelected; // Reset the selected tile index
     } 
     else {
         // if another tile on the board is already selected, deselect it first.
-        if (selectedTileIndex !== -1) {
+        if (selectedTileIndex !== noTileSelected) {
             tiles[selectedTileIndex].state = con.cellState.none;
             const previousCell = table.querySelector(`td[data-index="${selectedTileIndex}"]`);
             undoTileHighlight(previousCell);
-            selectedTileIndex = -1; // Reset the selected tile index
+            selectedTileIndex = noTileSelected; // Reset the selected tile index
         }
         // Highlight the cell for the selected tile.
         tile.state = con.cellState.selected;
@@ -329,7 +329,7 @@ function processTileClick(cell, tiles) {
         undoTileHighlight(cell);
     }
     // Get hints.
-    hintIndexes  = findHintIndexes(Number(cell.dataset.index), Number(cell.dataset.row), Number(cell.dataset.col), tiles);
+    hintIndexes  = findHintIndexes(Number(cell.dataset.index), Number(cell.dataset.col), tiles);
 
     // Highlight the hints.
     if (hintIndexes.length > 0) {
@@ -357,7 +357,9 @@ function findAllblankTileIndexes(tiles) {
 }
 
 // Find hints for a selected tile.
-function findHintIndexes(selectedIndex, selectedRow, selectedCol, tiles) {
+// - If a blank tile is selected, hints include "What tiles can move here?"
+// - If a valued tile is selected, hints include "Where can this tile move to?"
+function findHintIndexes(selectedIndex, selectedCol, tiles) {
     let leftTile = null;
     let hintTileIndexes = [];
     const selectedTileValue = tiles[selectedTileIndex].value;
@@ -387,14 +389,14 @@ function findHintIndexes(selectedIndex, selectedRow, selectedCol, tiles) {
                     }
                 };
             };
-        } else {
-            // If the selected tile is not in the last column...
-            const lastColumnIndexes = con.columnIndexes[con.numColsOnBoard - 1];
-            if (!lastColumnIndexes.includes(selectedIndex)) {
-                // Find all the tiles of the same color and value next in sequence (= selectedValue + 1)
-                let possibleTileIndexes = searchForTile(selectedTileColor, tiles[selectedIndex].value + 1, tiles);
-                for (const possibleIndex of possibleTileIndexes) {
-                    hintTileIndexes.push(possibleIndex);
+        } 
+        else {
+            // Find all the tiles of the same color with a value that comes BEFORE the selected tile. 
+            let possibleTileIndexes = searchForTile(selectedTileColor, tiles[selectedIndex].value - 1, tiles);
+            for (const possibleIndex of possibleTileIndexes) {
+                // Is there a blank to the right of a possible tile where the selected tile can move to?
+                if ((blankTileIndexes.includes(possibleIndex + 1)) && (!colOneTileIndexes.includes(possibleIndex + 1))) {
+                    hintTileIndexes.push(possibleIndex + 1);
                 }
             }
         }
@@ -403,16 +405,16 @@ function findHintIndexes(selectedIndex, selectedRow, selectedCol, tiles) {
 }
 
 // Search for a tile
-//   - Search for tile(s) on the board with the given color and value.
+//   - Search for tile(s) on the board with a given color and value.
 function searchForTile(color, value, tiles) {
-    let tilesFound = [];
+    let fountTileIndexes = [];
 
     tiles.forEach((tile, index) => {
         if ( ((tile.color == color) || (color == con.anyColor)) && (tile.value == value) && (tile.state != con.cellState.locked)) {
-            tilesFound.push(index);
+            fountTileIndexes.push(index);
         };
     });
-    return tilesFound;
+    return fountTileIndexes;
 }
 
 // Lock a tile in place
@@ -449,11 +451,4 @@ function getRowCol(index) {
     let col = index - (row * con.numColsOnBoard);
     rowColPairIndexes.push(col);
     return rowColPairIndexes;
-}
-
-function isFirstCell(index) {
-    if (getRowCol(index)[0] == 0) {
-        return true;
-    }
-    return false;
 }

@@ -4,6 +4,7 @@
 export const numColsOnBoard = 9;    // also the number of blank tiles in the game
 export const numRowsOnBoard = 10;
 
+// Based on the number of columns and rows, save the indexes in the tiles[] for each column. 
 let c = [];
 for (let i = 0; i < numColsOnBoard; i++) {
     let colNdx = [];
@@ -13,7 +14,6 @@ for (let i = 0; i < numColsOnBoard; i++) {
     }
     c.push(colNdx);
 }
-
 export const columnIndexes = c;
 
 //
