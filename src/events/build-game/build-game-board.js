@@ -33,9 +33,28 @@ let useTestData = false;
 // 1. updateSettings()
 // 2. buildGameTiles()
 //    3. shuffleGameTiles()
+//    4. findAllBlankTiles()
 //    4. buildGameBoard()
 //       - Lock any tiles that happen to fall into place.
 //       - add event listeners
+// 
+// EVENTS -------------------
+// Click tile           onClick(processCellClick(cell, tiles))
+// Drag Start tile      TODO
+// Drag Over tile       TODO
+// Drop tile            TODO
+//
+// HELPERS ------------------
+// int[] = findAllBlankTileIndexes (tiles)
+// int[] = findHints (selectedIndex, selectedRow, selectedCol, tiles)
+// int[] = searchForTile (color, value, tiles)
+//         lockTile (cell, tile)
+//         unlockTile (cell, highlightColor)
+//         highlightTile (cell)
+//         undoTileHighlight (cell)
+//         getRowCol (index)
+// bool = isFirstCell (index)
+// 
 // ==========================================================
 //
 updateSettings();
@@ -43,22 +62,28 @@ buildGameTiles(useTestData);
 
 // METHODS ---------
 
-// Add user's settings to the game board. 
+// Update buttons with player's setting options.
+// - There are special actions a player can use in the game. 
+// - On the home screen the player can determine the max num of each they can use.
+// - The special action buttons on the game board shows how many the player has. 
 function updateSettings() {
+    // If the number of shuffles is = 1
     if (shuffleSetting == 1) {
-        document.getElementById("shuffle-count").textContent = `${shuffleSetting} Shuffle`;
+        // ... use the singular text, "Shuffle" on the button. 
+        document.getElementById("shuffle-count-button").textContent = `${shuffleSetting} Shuffle`;
     } else {
-        document.getElementById("shuffle-count").textContent = `${shuffleSetting} Shuffles`;
+        // ... otherwise use the plural form, "Shuffles".
+        document.getElementById("shuffle-count-button").textContent = `${shuffleSetting} Shuffles`;
     }
     if (slideSetting == 1) {
-        document.getElementById("slide-count").textContent = `${slideSetting} Slide`;
+        document.getElementById("slide-count-button").textContent = `${slideSetting} Slide`;
     } else {
-        document.getElementById("slide-count").textContent = `${slideSetting} Slides`;
+        document.getElementById("slide-count-button").textContent = `${slideSetting} Slides`;
     }
     if (undoSetting == 1) {
-        document.getElementById("undo-count").textContent = `${undoSetting} Undo`;
+        document.getElementById("undo-count-button").textContent = `${undoSetting} Undo`;
     } else {
-        document.getElementById("undo-count").textContent = `${undoSetting} Undos`;
+        document.getElementById("undo-count-button").textContent = `${undoSetting} Undos`;
     }
 }
 
