@@ -87,20 +87,21 @@ function updateSettings() {
     }
 }
 
-// Build the game tiles.
+// Build the game tiles
 //  - This function builds an array of Tile objects. These are the game pieces. 
 //  - There are a total of 90 tiles in the game. 
-//  - 81 of them are colored and numbered, and 9 of them are blank.
-//  - The tiles are created in order but then shuffled before being dealt.
+//  - 81 of them are colored and numbered; 9 of them are blank.
+//  - The tiles are created in order but are shuffled at the end of the function.
+//  - There is a temporary flag, "testing", that uses test data during development.
 function buildGameTiles(testing) {
     let tiles = [];
     let tileIndex = 0;
 
     if (!testing) {
         // Add colored tiles...
-        for (let i = 0; i < con.setColors.length; i++) { // assign the tile color...
-            for (let j = 0; j < con.numOfSets; j++) { // ...for each set
-                for (let x = 0; x < con.numColsOnBoard; x++) { // assign the tile value
+        for (let i = 0; i < con.setColors.length; i++) {    // assign the tile color...
+            for (let j = 0; j < con.numOfSets; j++) {       // ...for each set
+                for (let x = 0; x < con.numColsOnBoard; x++) {      // assign the tile value
                     let tileObj = new Tile(con.setColors[i], x+1, con.cellState.none, con.setImages[tileIndex]);
                     tiles.push(tileObj);
                     tileIndex++;
@@ -108,21 +109,23 @@ function buildGameTiles(testing) {
             }
         }
         // Add blank tiles...
-        for (let y = 0; y < con.numColsOnBoard; y++) { // add the blank tiles
+        for (let y = 0; y < con.numColsOnBoard; y++) {      // add the blank tiles
             let tileObj = new Tile(con.blankTileBackground, con.blankTileValue, con.cellState.none, con.blankImage);
             tiles.push(tileObj);
         }
 
-        // Shuffle the tiles and then build the game board and deal the tiles.
-        if (tiles.length !== con.numColsOnBoard * con.numRowsOnBoard) {
-            console.error("Error:buildGameTiles: The number of tiles does not match the number of cells on the board. Length of tiles: " + tiles.length + ", expected: " + (con.numColsOnBoard * con.numRowsOnBoard));
-            return;
-        } else {
+        // Shuffle the tiles and then build the game board.
+        if (tiles.length == con.numColsOnBoard * con.numRowsOnBoard) {
             if (!testing) {
                 buildGameBoard(shuffleGameTiles(tiles));
             }
-            else { buildGameBoard(tiles);
+            else { 
+                buildGameBoard(tiles);
             }
+        // The game tiles were not build correctly.
+        } else {
+            console.error("Error:buildGameTiles: The number of tiles does not match the number of cells on the board. Length of tiles: " + tiles.length + ", expected: " + (con.numColsOnBoard * con.numRowsOnBoard));
+            return;
         }
     }
     else { buildTestTiles(); 
