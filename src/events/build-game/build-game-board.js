@@ -39,7 +39,7 @@ let useTestData = false;
 //       - add event listeners
 // 
 // EVENTS -------------------
-// Click tile           onClick(processCellClick(cell, tiles))
+// Click tile           onClick(processTileClick(cell, tiles))
 // Drag Start tile      TODO
 // Drag Over tile       TODO
 // Drop tile            TODO
@@ -252,7 +252,7 @@ function buildGameBoard(tiles) {
             if (!cell || cell.classList.contains("locked")) {
                 return;
             } else {
-                processCellClick(cell, tiles);
+                processTileClick(cell, tiles);
             }
         });
         // LISTEN: Dragstart
@@ -293,12 +293,13 @@ function buildGameBoard(tiles) {
 }
 
 // EVENT: Cell Clicked
-//  - This function is called when a cell is clicked. 
-//  - Selected tiles get a border highlight. 
-//  - Only one tile can be selected at a time. 
-//  - Find possibe moves for the tile selected.
+//  - Find the possible moves for the tile selected.
 //     - If Hints are on, highlight the possible moves.
-function processCellClick(cell, tiles) {
+//  - When a tile is clicked it is 'selected'.
+//  - Cell is the <td> element that contains the tile.
+//  - Cell of the selected tile gets a border highlight. 
+//  - Only one tile can be selected at a time. 
+function processTileClick(cell, tiles) {
     const index = cell.dataset.index;
     const tile = tiles[index];
 
@@ -316,9 +317,10 @@ function processCellClick(cell, tiles) {
             undoTileHighlight(previousCell);
             selectedTileIndex = -1; // Reset the selected tile index
         }
+        // Highlight the cell for the selected tile.
         tile.state = con.cellState.selected;
         highlightTile(cell, con.borderColor.selected);
-        selectedTileIndex = index; // Update the selected tile index
+        selectedTileIndex = index; // Update the selected tile index.
     }
 
     // Before looking for hints for the selected tile, remove highlights for any prior hints. 
@@ -326,8 +328,10 @@ function processCellClick(cell, tiles) {
         const cell = table.querySelector(`td[data-index="${i}"]`);
         undoTileHighlight(cell);
     }
-    hintIndexes  = findHintIndexes(cell.dataset.index, cell.dataset.row, cell.dataset.col, tiles);
+    // Get hints.
+    hintIndexes  = findHintIndexes(Number(cell.dataset.index), Number(cell.dataset.row), Number(cell.dataset.col), tiles);
 
+    // Highlight the hints.
     if (hintIndexes.length > 0) {
         console.log("there are hints");
         for (const i of hintIndexes) {
@@ -335,21 +339,21 @@ function processCellClick(cell, tiles) {
             highlightTile(cell, con.borderColor.hint);
         }
     } else {
-        console.log("THERE ARE NO HINTS for " + tile.value);
+        console.log("THERE ARE NO HINTS for value = " + tile.value);
     }
 }
 
 // Find all the blank tiles on the board.
 //   - Return an array of the index location on the game board.
 function findAllblankTileIndexes(tiles) {
-    let blanks = [];
+    let blankIndexes = [];
 
     for (let i = 0; i < tiles.length; i++) {
         if (tiles[i].value == con.blankTileValue) {
-            blanks.push(i);
+            blankIndexes.push(i);
         }
     }
-    return(blanks);
+    return(blankIndexes);
 }
 
 // Find hints for a selected tile.
@@ -386,7 +390,7 @@ function findHintIndexes(selectedIndex, selectedRow, selectedCol, tiles) {
         } else {
             // If the selected tile is not in the last column...
             const lastColumnIndexes = con.columnIndexes[con.numColsOnBoard - 1];
-            if (lastColumnIndexes.includes(selectedIndex)) {
+            if (!lastColumnIndexes.includes(selectedIndex)) {
                 // Find all the tiles of the same color and value next in sequence (= selectedValue + 1)
                 let possibleTileIndexes = searchForTile(selectedTileColor, tiles[selectedIndex].value + 1, tiles);
                 for (const possibleIndex of possibleTileIndexes) {
