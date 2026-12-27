@@ -15,7 +15,8 @@ let toggle = document.getElementById('hint-group');
     // In localStorage hintSetting is probably being saved as a string and not bool.
     toggle.checked = (hintSetting === true || hintSetting === 'true');
 
-let selectedTileIndex = -1;         // no tile is currently selected
+let noTileSelected = -1;
+let selectedTileIndex = noTileSelected;         // no tile is currently selected
 let previousCellLocked = false;
 let previousColor = "#000000";
 let blankTileIndexes = [];
@@ -33,9 +34,27 @@ let useTestData = false;
 // 1. updateSettings()
 // 2. buildGameTiles()
 //    3. shuffleGameTiles()
+//    4. findAllBlankTiles()
 //    4. buildGameBoard()
 //       - Lock any tiles that happen to fall into place.
 //       - add event listeners
+// 
+// EVENTS -------------------
+// Click tile           onClick(processTileClick(cell, tiles))
+// Drag Start tile      TODO
+// Drag Over tile       TODO
+// Drop tile            TODO
+//
+// HELPERS ------------------
+// int[] = findAllBlankTileIndexes (tiles)
+// int[] = findHints (selectedIndex, selectedRow, selectedCol, tiles)
+// int[] = searchForTile (color, value, tiles)
+//         lockTile (cell, tile)
+//         unlockTile (cell, highlightColor)
+//         highlightTile (cell)
+//         undoTileHighlight (cell)
+//         getRowCol (index)
+// 
 // ==========================================================
 //
 updateSettings();
@@ -43,39 +62,46 @@ buildGameTiles(useTestData);
 
 // METHODS ---------
 
-// Add user's settings to the game board. 
+// Update buttons with player's setting options.
+// - There are special actions a player can use in the game. 
+// - On the home screen the player can determine the max num of each they can use.
+// - The special action buttons on the game board shows how many the player has. 
 function updateSettings() {
+    // If the number of shuffles is = 1
     if (shuffleSetting == 1) {
-        document.getElementById("shuffle-count").textContent = `${shuffleSetting} Shuffle`;
+        // ... use the singular text, "Shuffle" on the button. 
+        document.getElementById("shuffle-count-button").textContent = `${shuffleSetting} Shuffle`;
     } else {
-        document.getElementById("shuffle-count").textContent = `${shuffleSetting} Shuffles`;
+        // ... otherwise use the plural form, "Shuffles".
+        document.getElementById("shuffle-count-button").textContent = `${shuffleSetting} Shuffles`;
     }
     if (slideSetting == 1) {
-        document.getElementById("slide-count").textContent = `${slideSetting} Slide`;
+        document.getElementById("slide-count-button").textContent = `${slideSetting} Slide`;
     } else {
-        document.getElementById("slide-count").textContent = `${slideSetting} Slides`;
+        document.getElementById("slide-count-button").textContent = `${slideSetting} Slides`;
     }
     if (undoSetting == 1) {
-        document.getElementById("undo-count").textContent = `${undoSetting} Undo`;
+        document.getElementById("undo-count-button").textContent = `${undoSetting} Undo`;
     } else {
-        document.getElementById("undo-count").textContent = `${undoSetting} Undos`;
+        document.getElementById("undo-count-button").textContent = `${undoSetting} Undos`;
     }
 }
 
-// Build the game tiles.
+// Build the game tiles
 //  - This function builds an array of Tile objects. These are the game pieces. 
 //  - There are a total of 90 tiles in the game. 
-//  - 81 of them are colored and numbered, and 9 of them are blank.
-//  - The tiles are created in order but then shuffled before being dealt.
+//  - 81 of them are colored and numbered; 9 of them are blank.
+//  - The tiles are created in order but are shuffled at the end of the function.
+//  - There is a temporary flag, "testing", that uses test data during development.
 function buildGameTiles(testing) {
     let tiles = [];
     let tileIndex = 0;
 
     if (!testing) {
         // Add colored tiles...
-        for (let i = 0; i < con.setColors.length; i++) { // assign the tile color...
-            for (let j = 0; j < con.numOfSets; j++) { // ...for each set
-                for (let x = 0; x < con.numColsOnBoard; x++) { // assign the tile value
+        for (let i = 0; i < con.setColors.length; i++) {    // assign the tile color...
+            for (let j = 0; j < con.numOfSets; j++) {       // ...for each set
+                for (let x = 0; x < con.numColsOnBoard; x++) {      // assign the tile value
                     let tileObj = new Tile(con.setColors[i], x+1, con.cellState.none, con.setImages[tileIndex]);
                     tiles.push(tileObj);
                     tileIndex++;
@@ -83,21 +109,23 @@ function buildGameTiles(testing) {
             }
         }
         // Add blank tiles...
-        for (let y = 0; y < con.numColsOnBoard; y++) { // add the blank tiles
+        for (let y = 0; y < con.numColsOnBoard; y++) {      // add the blank tiles
             let tileObj = new Tile(con.blankTileBackground, con.blankTileValue, con.cellState.none, con.blankImage);
             tiles.push(tileObj);
         }
 
-        // Shuffle the tiles and then build the game board and deal the tiles.
-        if (tiles.length !== con.numColsOnBoard * con.numRowsOnBoard) {
-            console.error("Error:buildGameTiles: The number of tiles does not match the number of cells on the board. Length of tiles: " + tiles.length + ", expected: " + (con.numColsOnBoard * con.numRowsOnBoard));
-            return;
-        } else {
+        // Shuffle the tiles and then build the game board.
+        if (tiles.length == con.numColsOnBoard * con.numRowsOnBoard) {
             if (!testing) {
                 buildGameBoard(shuffleGameTiles(tiles));
             }
-            else { buildGameBoard(tiles);
+            else { 
+                buildGameBoard(tiles);
             }
+        // The game tiles were not build correctly.
+        } else {
+            console.error("Error:buildGameTiles: The number of tiles does not match the number of cells on the board. Length of tiles: " + tiles.length + ", expected: " + (con.numColsOnBoard * con.numRowsOnBoard));
+            return;
         }
     }
     else { buildTestTiles(); 
@@ -115,7 +143,7 @@ function buildTestTiles() {
     let tiles1 = new Tile("#0086bb", 2, 0, "../../assets/tiles/tile-green-2.jpg");
     let tiles2 = new Tile("#0086bb", 3, 0, "../../assets/tiles/tile-green-3.jpg");
     let tiles3 = new Tile("#0086bb", 4, 0, "../../assets/tiles/tile-green-4.jpg");
-    let tiles4 = new Tile("#ffffff", 5, 0, "../../assets/tiles/tile-green-5.jpg");
+    let tiles4 = new Tile("#0086bb", 5, 0, "../../assets/tiles/tile-green-5.jpg");
     let tiles5 = new Tile("#0086bb", 6, 0, "../../assets/tiles/tile-green-6.jpg");
     let tiles6 = new Tile("#0086bb", 7, 0, "../../assets/tiles/tile-green-7.jpg");
     let tiles7 = new Tile("#0086bb", 8, 0, "../../assets/tiles/tile-green-8.jpg");
@@ -134,21 +162,19 @@ function buildTestTiles() {
         tiles.push(tiles8);
     }
 
-    // Shuffle the tiles and then build the game board and deal the tiles.
-    if (tiles.length !== con.numColsOnBoard * con.numRowsOnBoard) {
+    if (tiles.length == con.numColsOnBoard * con.numRowsOnBoard) {
+        buildGameBoard(tiles);
+    } else {
         console.error("Error:buildGameTiles: The number of tiles does not match the number of cells on the board. Length of tiles: " + tiles.length + ", expected: " + (con.numColsOnBoard * con.numRowsOnBoard));
         return;
-    } else {
-        buildGameBoard(tiles);
     }
 }
 
-// Shuffle game tiles. -----------------------------------------------------------------
-// - Shuffles the tiles so that the game board is different each time.
-// - Required: buildGameTiles() must be called before this function is called, so that the tiles array exists.
+// Shuffle game tiles
+// - Shuffles the tiles array so the game board is different each game.
 function shuffleGameTiles(tiles) {
 
-    for (let x = 0; x < 5; x++) {  // Shuffle the tiles multiple times for better randomness.
+    for (let x = 0; x < 5; x++) {       // Shuffle the tiles multiple times for better randomness.
         for (let i = tiles.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
             [tiles[i], tiles[j]] = [tiles[j], tiles[i]];
@@ -169,7 +195,7 @@ function buildGameBoard(tiles) {
     // ---------------------------------------------------------------------------------
     if (tiles.length == con.numColsOnBoard * con.numRowsOnBoard) {
         for (let r = 0; r < con.numRowsOnBoard; r++) {
-            unlockTile();   // initialize the lock flags
+            unlockTile();   // Reset the lock flags.
 
             let tr = document.createElement("tr");
 
@@ -190,19 +216,26 @@ function buildGameBoard(tiles) {
                             lockTile(td, tiles[tilesIndex]);
                         }
                         else {
-                            // ...AND the tile color matches the previous tile... lock the tile.
+                            // ...AND the tile color matches the previous tile... then lock the tile.
                             if ((previousCellLocked) && (tiles[tilesIndex].color == previousColor)) {
                                 lockTile(td, tiles[tilesIndex]);
                             }
                             // ...otherwise, the lock ends.
-                            else { unlockTile();
+                            else { 
+                                unlockTile();
                             }
                         }
                     }
-                    else { unlockTile();
+                    // ... otherwise, the lock ends.
+                    else { 
+                        unlockTile();
                     }
                 }
 
+                // Build the <img> tag with the image's:
+                // data-image = tiles index
+                // id         = indicates this tile is a drop zone
+                // draggable  = if the cell is locked it is not draggable
                 let html = `<img class="image--tile" data-img="${tilesIndex}" id="${dropZone}" src="${tiles[tilesIndex].asset}" draggable="${!previousCellLocked}" alt="Game Tile">`;
                 td.innerHTML = html;
                 tr.appendChild(td);
@@ -213,16 +246,17 @@ function buildGameBoard(tiles) {
         table.appendChild(fragment);
 
         // LISTEN: Click
-        // - If a cell is clicked, highlight it.
+        // - If a tile is clicked, highlight it.
         table.addEventListener("click", (e) => {
             const cell = e.target.closest("td");
             if (!cell || cell.classList.contains("locked")) {
                 return;
             } else {
-                processCellClick(cell, tiles);
+                processTileClick(cell, tiles);
             }
         });
         // LISTEN: Dragstart
+        // - The player has started dragging a tile.
         table.addEventListener("dragstart", (e) => {
             if (e.target.tagName === 'IMG') {
                 draggedImage = e.target;
@@ -230,10 +264,12 @@ function buildGameBoard(tiles) {
             }
         });
         // LISTEN: Dragover
+        // - The player has dragged a tile over a drop zone.
         table.addEventListener("dragover", (e) => {
             e.preventDefault();
         });
         // LISTEN: Drop
+        // - The player has dropped the dragged tile.
         table.addEventListener("drop", (e) => {
             e.preventDefault();
             if (e.target.tagName === 'IMG') {
@@ -249,7 +285,7 @@ function buildGameBoard(tiles) {
                 }
             }
         });
-    // ...build-game-tiles() FAILED.
+    // ...buildGameTiles() FAILED.
     } else {
         console.error("Error:buildGameBoard: The number of tiles does not match the number of cells on the board. Length of tiles: " + tiles.length + ", expected: " + (con.numColsOnBoard * con.numRowsOnBoard));
         return;
@@ -257,12 +293,13 @@ function buildGameBoard(tiles) {
 }
 
 // EVENT: Cell Clicked
-//  - This function is called when a cell is clicked. 
-//  - Selected tiles get a border highlight. 
-//  - Only one tile can be selected at a time. 
-//  - Find possibe moves for the tile selected.
+//  - Find the possible moves for the tile selected.
 //     - If Hints are on, highlight the possible moves.
-function processCellClick(cell, tiles) {
+//  - When a tile is clicked it is 'selected'.
+//  - Cell is the <td> element that contains the tile.
+//  - Cell of the selected tile gets a border highlight. 
+//  - Only one tile can be selected at a time. 
+function processTileClick(cell, tiles) {
     const index = cell.dataset.index;
     const tile = tiles[index];
 
@@ -270,28 +307,31 @@ function processCellClick(cell, tiles) {
     if (tile.state === con.cellState.selected) {
         tile.state = con.cellState.none;
         undoTileHighlight(cell);
-        selectedTileIndex = -1; // Reset the selected tile index
+        selectedTileIndex = noTileSelected; // Reset the selected tile index
     } 
     else {
         // if another tile on the board is already selected, deselect it first.
-        if (selectedTileIndex !== -1) {
+        if (selectedTileIndex !== noTileSelected) {
             tiles[selectedTileIndex].state = con.cellState.none;
             const previousCell = table.querySelector(`td[data-index="${selectedTileIndex}"]`);
             undoTileHighlight(previousCell);
-            selectedTileIndex = -1; // Reset the selected tile index
+            selectedTileIndex = noTileSelected; // Reset the selected tile index
         }
+        // Highlight the cell for the selected tile.
         tile.state = con.cellState.selected;
         highlightTile(cell, con.borderColor.selected);
-        selectedTileIndex = index; // Update the selected tile index
+        selectedTileIndex = index; // Update the selected tile index.
     }
 
-    // Find hints for the selected tile.
+    // Before looking for hints for the selected tile, remove highlights for any prior hints. 
     for (const i of hintIndexes) {
         const cell = table.querySelector(`td[data-index="${i}"]`);
         undoTileHighlight(cell);
     }
-    hintIndexes  = findHints(cell.dataset.index, cell.dataset.row, cell.dataset.col, tiles);
+    // Get hints.
+    hintIndexes  = findHintIndexes(Number(cell.dataset.index), Number(cell.dataset.col), tiles);
 
+    // Highlight the hints.
     if (hintIndexes.length > 0) {
         console.log("there are hints");
         for (const i of hintIndexes) {
@@ -299,27 +339,29 @@ function processCellClick(cell, tiles) {
             highlightTile(cell, con.borderColor.hint);
         }
     } else {
-        console.log("THERE ARE NO HINTS for " + tile.value);
+        console.log("THERE ARE NO HINTS for value = " + tile.value);
     }
 }
 
 // Find all the blank tiles on the board.
 //   - Return an array of the index location on the game board.
 function findAllblankTileIndexes(tiles) {
-    let blanks = [];
+    let blankIndexes = [];
 
     for (let i = 0; i < tiles.length; i++) {
         if (tiles[i].value == con.blankTileValue) {
-            blanks.push(i);
+            blankIndexes.push(i);
         }
     }
-    return(blanks);
+    return(blankIndexes);
 }
 
 // Find hints for a selected tile.
-function findHints(selectedIndex, selectedRow, selectedCol, tiles) {
+// - If a blank tile is selected, hints include "What tiles can move here?"
+// - If a valued tile is selected, hints include "Where can this tile move to?"
+function findHintIndexes(selectedIndex, selectedCol, tiles) {
     let leftTile = null;
-    let hintTiles = [];
+    let hintTileIndexes = [];
     const selectedTileValue = tiles[selectedTileIndex].value;
     const selectedTileColor = tiles[selectedTileIndex].color;
     const colOneTileIndexes = con.columnIndexes[0];
@@ -330,48 +372,49 @@ function findHints(selectedIndex, selectedRow, selectedCol, tiles) {
         // ... find all the tiles that can move into this blank spot.
         if (selectedCol == 0) {
             // If the first cell in a row is blank, any color tile of value 1 can move there.
-            hintTiles = searchForTile(con.anyColor, 1, tiles);
+            hintTileIndexes = searchForTile(con.anyColor, 1, tiles);
         } else {
             leftTile = tiles[selectedIndex - 1];
-            hintTiles = searchForTile(leftTile.color, leftTile.value + 1, tiles);
+            hintTileIndexes = searchForTile(leftTile.color, leftTile.value + 1, tiles);
         }
     }
-    // ... the selected tile is not blank.
+    // ...the selected tile is not blank.
     else {
         if (selectedTileValue == 1) {
             // See if there are any blank tiles in column 1.
             for (const blankIndex of blankTileIndexes) {
                 for (const colOneIndex of colOneTileIndexes) {
                     if (blankIndex == colOneIndex) {
-                        hintTiles.push(blankIndex);
+                        hintTileIndexes.push(blankIndex);
                     }
                 };
             };
-        } else {
-            // 1. Find all the tiles of the same color and value = selectedValue - 1
+        } 
+        else {
+            // Find all the tiles of the same color with a value that comes BEFORE the selected tile. 
             let possibleTileIndexes = searchForTile(selectedTileColor, tiles[selectedIndex].value - 1, tiles);
             for (const possibleIndex of possibleTileIndexes) {
-                // 2. If there is a blank tile following the possible tile AND it's not in column 1, it's a valid hint.
+                // Is there a blank to the right of a possible tile where the selected tile can move to?
                 if ((blankTileIndexes.includes(possibleIndex + 1)) && (!colOneTileIndexes.includes(possibleIndex + 1))) {
-                    hintTiles.push(possibleIndex + 1);
+                    hintTileIndexes.push(possibleIndex + 1);
                 }
             }
         }
     }
-    return hintTiles;
+    return hintTileIndexes;
 }
 
 // Search for a tile
-//   - Search for tile(s) on the board with the given color and value.
+//   - Search for tile(s) on the board with a given color and value.
 function searchForTile(color, value, tiles) {
-    let tilesFound = [];
+    let fountTileIndexes = [];
 
     tiles.forEach((tile, index) => {
         if ( ((tile.color == color) || (color == con.anyColor)) && (tile.value == value) && (tile.state != con.cellState.locked)) {
-            tilesFound.push(index);
+            fountTileIndexes.push(index);
         };
     });
-    return tilesFound;
+    return fountTileIndexes;
 }
 
 // Lock a tile in place
@@ -408,11 +451,4 @@ function getRowCol(index) {
     let col = index - (row * con.numColsOnBoard);
     rowColPairIndexes.push(col);
     return rowColPairIndexes;
-}
-
-function isFirstCell(index) {
-    if (getRowCol(index)[0] == 0) {
-        return true;
-    }
-    return false;
 }

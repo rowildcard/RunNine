@@ -4,9 +4,9 @@ const difficultyLevel = Object.freeze({
     hard: "hard"
 });
 
-const easyIndex = 0;
-const normalIndex = 1;
-const hardIndex = 2;
+const easy = 0;
+const normal = 1;
+const hard = 2;
 
 const hintOptions = [true, true, false];
 const shuffleOptions = [3, 2, 1];
@@ -21,45 +21,44 @@ const undoOptions = [10, 5, 2];
 document.getElementById("hints-status").textContent = `On`;
 
 // Shuffles
-let e = document.getElementById("easy-shuffle-input");
-e.value = shuffleOptions[easyIndex];
-e = document.getElementById("normal-shuffle-input");
-e.value = shuffleOptions[normalIndex];
-e = document.getElementById("hard-shuffle-input");
-e.value = shuffleOptions[hardIndex];
+let element = document.getElementById("easy-shuffle-input");
+element.value = shuffleOptions[easy];
+element = document.getElementById("normal-shuffle-input");
+element.value = shuffleOptions[normal];
+element = document.getElementById("hard-shuffle-input");
+element.value = shuffleOptions[hard];
 
-document.getElementById("easy-shuffle-label").textContent = `${shuffleOptions[easyIndex]} shuffles, max`;
-document.getElementById("normal-shuffle-label").textContent = `${shuffleOptions[normalIndex]} shuffles, max`;
-document.getElementById("hard-shuffle-label").textContent = `${shuffleOptions[hardIndex]} shuffle, max`;
+document.getElementById("easy-shuffle-label").textContent = `${shuffleOptions[easy]} shuffles, max`;
+document.getElementById("normal-shuffle-label").textContent = `${shuffleOptions[normal]} shuffles, max`;
+document.getElementById("hard-shuffle-label").textContent = `${shuffleOptions[hard]} shuffle, max`;
 
 // Slides
-document.getElementById("easy-slide-input").value = slideOptions[easyIndex];
-document.getElementById("normal-slide-input").value = slideOptions[normalIndex];
-document.getElementById("hard-slide-input").value = slideOptions[hardIndex];
+document.getElementById("easy-slide-input").value = slideOptions[easy];
+document.getElementById("normal-slide-input").value = slideOptions[normal];
+document.getElementById("hard-slide-input").value = slideOptions[hard];
 
-document.getElementById("easy-slide-label").textContent = `${slideOptions[easyIndex]} slides, max`; 
-document.getElementById("normal-slide-label").textContent = `${slideOptions[normalIndex]} slides, max`;
-document.getElementById("hard-slide-label").textContent = `${slideOptions[hardIndex]} slide, max`;
+document.getElementById("easy-slide-label").textContent = `${slideOptions[easy]} slides, max`; 
+document.getElementById("normal-slide-label").textContent = `${slideOptions[normal]} slides, max`;
+document.getElementById("hard-slide-label").textContent = `${slideOptions[hard]} slide, max`;
 
 // Timer
-document.getElementById("easy-timer-input").value = timerOptions[easyIndex];
-document.getElementById("normal-timer-input").value = timerOptions[normalIndex];
-document.getElementById("hard-timer-input").value = timerOptions[hardIndex];
+document.getElementById("easy-timer-input").value = timerOptions[easy];
+document.getElementById("normal-timer-input").value = timerOptions[normal];
+document.getElementById("hard-timer-input").value = timerOptions[hard];
 
-document.getElementById("easy-timer-label").textContent = `${timerOptions[easyIndex]}-minute time limit`;
-document.getElementById("normal-timer-label").textContent = `${timerOptions[normalIndex]}-minute time limit`;
-document.getElementById("hard-timer-label").textContent = `${timerOptions[hardIndex]}-minute time limit`;
+document.getElementById("easy-timer-label").textContent = `${timerOptions[easy]}-minute time limit`;
+document.getElementById("normal-timer-label").textContent = `${timerOptions[normal]}-minute time limit`;
+document.getElementById("hard-timer-label").textContent = `${timerOptions[hard]}-minute time limit`;
 
 // Undos
-document.getElementById("easy-undo-input").value = undoOptions[easyIndex];
-document.getElementById("normal-undo-input").value = undoOptions[normalIndex];
-document.getElementById("hard-undo-input").value = undoOptions[hardIndex];
+document.getElementById("easy-undo-input").value = undoOptions[easy];
+document.getElementById("normal-undo-input").value = undoOptions[normal];
+document.getElementById("hard-undo-input").value = undoOptions[hard];
 
-document.getElementById("easy-undo-label").textContent = `${undoOptions[easyIndex]} undos, max`;
-document.getElementById("normal-undo-label").textContent = `${undoOptions[normalIndex]} undos, max`;
-document.getElementById("hard-undo-label").textContent = `${undoOptions[hardIndex]} undos, max`; 
+document.getElementById("easy-undo-label").textContent = `${undoOptions[easy]} undos, max`;
+document.getElementById("normal-undo-label").textContent = `${undoOptions[normal]} undos, max`;
+document.getElementById("hard-undo-label").textContent = `${undoOptions[hard]} undos, max`; 
 
-//
 // EVENT: Start button
 //   - get the player's game settings
 //   - open the game board
