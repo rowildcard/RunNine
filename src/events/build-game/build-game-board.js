@@ -21,7 +21,6 @@ let selectedTileIndex = noTileSelected;         // no tile is currently selected
 let previousCellLocked = false;
 let previousColor = "#000000";
 let blankTileIndexes = [];
-let rowColPairIndexes = [];
 let hintIndexes = [];
 let dropZone = con.zoneIs.drop;
 
@@ -84,6 +83,7 @@ function updateSettings() {
     } else {
         document.getElementById("undo-count-button").textContent = `${undoSetting} Undos`;
     }
+    document.getElementById("timer-widget").textContent = `${timerSetting} min`;
 }
 
 // Build the game tiles

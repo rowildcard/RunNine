@@ -20,4 +20,3 @@ export function findAllblankTileIndexes(tiles) {
     }
     return(blankIndexes);
 }
-
