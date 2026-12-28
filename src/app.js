@@ -74,12 +74,12 @@ document.getElementById("start-button").addEventListener("click", (e) => {
     const timerChoice = document.querySelector('input[name="timer-group"]:checked')?.value;
     const undoChoice = document.querySelector('input[name="undo-group"]:checked')?.value;
 
-    // Save the user's choices to localStorage
-    localStorage.setItem("hintSetting", hintSetting);
-    localStorage.setItem("shuffleSetting", shuffleChoice);
-    localStorage.setItem("slideSetting", slideChoice);
-    localStorage.setItem("timerSetting", timerChoice);
-    localStorage.setItem("undoSetting", undoChoice);
+    // Save the user's choices to sessionStorage
+    sessionStorage.setItem("hintSetting", hintSetting);
+    sessionStorage.setItem("shuffleSetting", shuffleChoice);
+    sessionStorage.setItem("slideSetting", slideChoice);
+    sessionStorage.setItem("timerSetting", timerChoice);
+    sessionStorage.setItem("undoSetting", undoChoice);
 
     // Build the game board page
     window.location.replace('./src/events/build-game/build-game-board.html');

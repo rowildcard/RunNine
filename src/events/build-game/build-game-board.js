@@ -1,19 +1,18 @@
 import Tile from '../class-tile.js';
 import * as con from '../constants.js';
-import * as util from '../utilities.js';
 
 // Used to build the game board table.
 const fragment = document.createDocumentFragment();
 const table = document.getElementById("table-container");
 
 // get User Settings
-let hintSetting = localStorage.getItem("hintSetting");
-let shuffleSetting = localStorage.getItem("shuffleSetting");
-let slideSetting = localStorage.getItem("slideSetting");
-let timerSetting = localStorage.getItem("timerSetting");
-let undoSetting = localStorage.getItem("undoSetting");
+let hintSetting = sessionStorage.getItem("hintSetting");
+let shuffleSetting = sessionStorage.getItem("shuffleSetting");
+let slideSetting = sessionStorage.getItem("slideSetting");
+let timerSetting = sessionStorage.getItem("timerSetting");
+let undoSetting = sessionStorage.getItem("undoSetting");
 let toggle = document.getElementById('hint-group');
-    // In localStorage hintSetting is probably being saved as a string and not bool.
+    // In sessionStorage hintSetting is probably being saved as a string and not bool.
     toggle.checked = (hintSetting === true || hintSetting === 'true');
 
 let noTileSelected = -1;
@@ -65,25 +64,59 @@ buildGameTiles(useTestData);
 // - On the home screen the player can determine the max num of each they can use.
 // - The special action buttons on the game board shows how many the player has. 
 function updateSettings() {
+    const shuffleButton = document.getElementById("shuffle-count-button");
+    const slideButton = document.getElementById("slide-count-button");
+    const undoButton = document.getElementById("undo-count-button");
+    const clearButton = document.getElementById("clear-button");
+    const quitButton = document.getElementById("quit-button");
+
     // If the number of shuffles is = 1
     if (shuffleSetting == 1) {
         // ... use the singular text, "Shuffle" on the button. 
-        document.getElementById("shuffle-count-button").textContent = `${shuffleSetting} Shuffle`;
+        shuffleButton.textContent = `${shuffleSetting} Shuffle`;
     } else {
         // ... otherwise use the plural form, "Shuffles".
-        document.getElementById("shuffle-count-button").textContent = `${shuffleSetting} Shuffles`;
+        shuffleButton.textContent = `${shuffleSetting} Shuffles`;
     }
+
     if (slideSetting == 1) {
-        document.getElementById("slide-count-button").textContent = `${slideSetting} Slide`;
+        slideButton.textContent = `${slideSetting} Slide`;
     } else {
-        document.getElementById("slide-count-button").textContent = `${slideSetting} Slides`;
+        slideButton.textContent = `${slideSetting} Slides`;
     }
+
     if (undoSetting == 1) {
-        document.getElementById("undo-count-button").textContent = `${undoSetting} Undo`;
+        undoButton.textContent = `${undoSetting} Undo`;
     } else {
-        document.getElementById("undo-count-button").textContent = `${undoSetting} Undos`;
+        undoButton.textContent = `${undoSetting} Undos`;
     }
+
     document.getElementById("timer-widget").textContent = `${timerSetting} min`;
+
+    // LISTEN: Shuffle button
+    shuffleButton.addEventListener("click", (e) => {
+        shuffleTiles();
+    });
+
+    // LISTEN: Slide button
+    slideButton.addEventListener("click", (e) => {
+        slideTiles();
+    });
+
+    // LISTEN: Undo button
+    undoButton.addEventListener("click", (e) => {
+        undoLastMove();
+    });
+
+    // LISTEN: Clear button
+    clearButton.addEventListener("click", (e) => {
+        clearAllHighlights();
+    });
+
+    // LISTEN: Quit Button
+    quitButton.addEventListener("click", (e) => {
+        quitGame();
+    });
 }
 
 // Build the game tiles
@@ -130,7 +163,7 @@ function buildGameTiles(testing) {
     else { buildTestTiles(); 
     }
     // Save the index on the board where each of the blank tiles were dealt. 
-    blankTileIndexes = util.findAllblankTileIndexes(tiles);
+    blankTileIndexes = findAllblankTileIndexes(tiles);
 }
 
 // ===============================================
@@ -284,7 +317,8 @@ function buildGameBoard(tiles) {
                 }
             }
         });
-    // ...buildGameTiles() FAILED.
+
+    // ...otherwise building the game tiles object failed.
     } else {
         console.error("Error:buildGameBoard: The number of tiles does not match the number of cells on the board. Length of tiles: " + tiles.length + ", expected: " + (con.numColsOnBoard * con.numRowsOnBoard));
         return;
@@ -342,7 +376,36 @@ function processTileClick(cell, tiles) {
     }
 }
 
-// Find hints for a selected tile.
+// EVENT: Shuffle button clicked
+function shuffleTiles() {
+    const r = confirm("Shuffle tiles.");
+}
+
+// EVENT: Slide button clicked
+function slideTiles() {
+    const r = confirm("Slide tiles.");
+}
+
+// EVENT: Undo button clicked
+function undoLastMove() {
+    const r = confirm("Undo last move.");
+}
+
+// EVENT: Clear all highlights
+function clearAllHighlights() {
+    const r = confirm("Clear all highlights.");
+}
+
+// EVENT: Quit the game
+function quitGame() {
+    const r = confirm("Are you sure you want to quit the game? All progress will be lost.");
+    if (quitGame) {
+        // If the user confirms, redirect to the home page.
+        window.location.replace("../../../index.html");
+    }
+}
+
+// UTILITY: Find hints for a selected tile.
 // - If a blank tile is selected, hints include "What tiles can move here?"
 // - If a valued tile is selected, hints include "Where can this tile move to?"
 function findHintIndexes(selectedIndex, selectedCol, tiles) {
@@ -389,8 +452,7 @@ function findHintIndexes(selectedIndex, selectedCol, tiles) {
     }
     return hintTileIndexes;
 }
-
-// Search for a tile
+// UTILITY: Search for a tile
 //   - Search for tile(s) on the board with a given color and value.
 function searchForTile(color, value, tiles) {
     let fountTileIndexes = [];
@@ -402,19 +464,16 @@ function searchForTile(color, value, tiles) {
     });
     return fountTileIndexes;
 }
-
-// Highlight a table cell.
+// UTILITY: Highlight a table cell.
 //  - Change the border color of 'cell' to the 'highlightColor'. 
 function highlightTile(cell, highlightColor) {
     cell.style.boxShadow = "inset 0 0 0 6px " + highlightColor;
 }
-
-// Remove the highlight from a table cell.
+// UTILITY: Remove the highlight from a table cell.
 function undoTileHighlight(cell) {
     cell.style.boxShadow = "none";
 }
-
-// Lock a tile in place
+// UTILITY: Lock a tile in place
 //  - A tile is locked when it is placed correctly in sequence. 
 function lockTile(cell, tile) {
     highlightTile(cell, con.borderColor.locked);
@@ -425,9 +484,29 @@ function lockTile(cell, tile) {
     previousCellLocked = true;
     previousColor = tile.color;
 }
-
+// UTILITY: Unlock a tile
 function unlockTile() {
     previousCellLocked = false;
     previousColor = "no color";
     dropZone = con.zoneIs.drop;
+}
+// UTILITY: Given a tile's index find its row and column.
+function getRowCol(index) {
+    let row = Math.trunc(index + con.numColsOnBoard)/con.numRowsOnBoard;
+    rowColPairIndexes.push(row);
+    let col = index - (row * con.numColsOnBoard);
+    rowColPairIndexes.push(col);
+    return rowColPairIndexes;
+}
+// UTILITY: Find all the blank tiles on the board.
+//   - Return an array of the index location on the game board.
+function findAllblankTileIndexes(tiles) {
+    let blankIndexes = [];
+
+    for (let i = 0; i < tiles.length; i++) {
+        if (tiles[i].value == con.blankTileValue) {
+            blankIndexes.push(i);
+        }
+    }
+    return(blankIndexes);
 }
