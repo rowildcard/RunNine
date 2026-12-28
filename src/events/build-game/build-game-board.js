@@ -1,5 +1,6 @@
 import Tile from '../class-tile.js';
 import * as con from '../constants.js';
+import * as util from '../utilities.js';
 
 // Used to build the game board table.
 const fragment = document.createDocumentFragment();
@@ -34,7 +35,7 @@ let useTestData = false;
 // 1. updateSettings()
 // 2. buildGameTiles()
 //    3. shuffleGameTiles()
-//    4. findAllBlankTiles()
+//    4. findAllBlankTileIndexes()
 //    4. buildGameBoard()
 //       - Lock any tiles that happen to fall into place.
 //       - add event listeners
@@ -46,14 +47,12 @@ let useTestData = false;
 // Drop tile            TODO
 //
 // HELPERS ------------------
-// int[] = findAllBlankTileIndexes (tiles)
 // int[] = findHints (selectedIndex, selectedRow, selectedCol, tiles)
 // int[] = searchForTile (color, value, tiles)
-//         lockTile (cell, tile)
-//         unlockTile (cell, highlightColor)
 //         highlightTile (cell)
 //         undoTileHighlight (cell)
-//         getRowCol (index)
+//         lockTile (cell, tile)
+//         unlockTile()
 // 
 // ==========================================================
 //
@@ -131,7 +130,7 @@ function buildGameTiles(testing) {
     else { buildTestTiles(); 
     }
     // Save the index on the board where each of the blank tiles were dealt. 
-    blankTileIndexes = findAllblankTileIndexes(tiles);
+    blankTileIndexes = util.findAllblankTileIndexes(tiles);
 }
 
 // ===============================================
@@ -343,19 +342,6 @@ function processTileClick(cell, tiles) {
     }
 }
 
-// Find all the blank tiles on the board.
-//   - Return an array of the index location on the game board.
-function findAllblankTileIndexes(tiles) {
-    let blankIndexes = [];
-
-    for (let i = 0; i < tiles.length; i++) {
-        if (tiles[i].value == con.blankTileValue) {
-            blankIndexes.push(i);
-        }
-    }
-    return(blankIndexes);
-}
-
 // Find hints for a selected tile.
 // - If a blank tile is selected, hints include "What tiles can move here?"
 // - If a valued tile is selected, hints include "Where can this tile move to?"
@@ -417,6 +403,17 @@ function searchForTile(color, value, tiles) {
     return fountTileIndexes;
 }
 
+// Highlight a table cell.
+//  - Change the border color of 'cell' to the 'highlightColor'. 
+function highlightTile(cell, highlightColor) {
+    cell.style.boxShadow = "inset 0 0 0 6px " + highlightColor;
+}
+
+// Remove the highlight from a table cell.
+function undoTileHighlight(cell) {
+    cell.style.boxShadow = "none";
+}
+
 // Lock a tile in place
 //  - A tile is locked when it is placed correctly in sequence. 
 function lockTile(cell, tile) {
@@ -433,22 +430,4 @@ function unlockTile() {
     previousCellLocked = false;
     previousColor = "no color";
     dropZone = con.zoneIs.drop;
-}
-// Highlight a table cell.
-//  - Change the border color of 'cell' to the 'highlightColor'. 
-function highlightTile(cell, highlightColor) {
-    cell.style.boxShadow = "inset 0 0 0 6px " + highlightColor;
-}
-
-// Remove the highlight from a table cell.
-function undoTileHighlight(cell) {
-    cell.style.boxShadow = "none";
-}
-
-function getRowCol(index) {
-    let row = Math.trunc(index + con.numColsOnBoard)/con.numRowsOnBoard;
-    rowColPairIndexes.push(row);
-    let col = index - (row * con.numColsOnBoard);
-    rowColPairIndexes.push(col);
-    return rowColPairIndexes;
 }
