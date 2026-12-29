@@ -41,11 +41,17 @@ body {
     text-decoration: none;
     width: 100px;
 }
-.button--general:hover {
+.button--general:hover:not(:disabled) {
     background-color: #4d7fbd;
     color: #f4f9ff;
 }
-.button--general:active {
+.button--general:disabled {
+    background-color: #ede5d5;
+    color: grey;
+    cursor: not-allowed;
+}
+
+.button--general:active:not(:disabled) {
     background-color: #bad5f7;
     color: #2f3e86;
 }
@@ -100,30 +106,10 @@ body {
     background-color: #d7f0b4;
     color: #005249;
 }
-/* MOVE Button modifier */
-.button--move {
-    background-color: #bad5f7;
-    border: 2px solid #2f3e86;
-    border-radius: 12px;
-    color: #2f3e86;
-    cursor: pointer;
-    display: inline-block;
-    font-family: Arial, sans-serif;
-    font-size: 14px;
-    font-weight: bold;
-    margin: 0px 12px;
-    padding: 10px 10px;
-    text-align: center;
-    text-decoration: none;
-    width: 60px;
-}
+
 .button--move:hover:not(:disabled) {
     background-color: #4d7fbd;
     color: #f4f9ff;
-}
-.button--move:active {
-    background-color: #bad5f7;
-    color: #2f3e86;
 }
 .button--move:disabled {
     background-color: #cccccc;

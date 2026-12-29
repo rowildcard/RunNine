@@ -179,21 +179,20 @@ function buildGameBoard(tiles) {
         // - There are special actions a player can use in the game. 
         // - On the home screen the player can determine the max num of each they can use.
         // - The special action buttons on the game board show how many the player has. 
-        let shuffleButton = document.getElementById("shuffle-count-button");
-        let slideButton = document.getElementById("slide-count-button");
-        let undoButton = document.getElementById("undo-count-button");
+        // let shuffleButton = document.getElementById("shuffle-count-button");
+        // let slideButton = document.getElementById("slide-count-button");
+        // let undoButton = document.getElementById("undo-count-button");
+        let shuffleButton = document.getElementById("shuffle-button");
+        let slideButton = document.getElementById("slide-button");
+        let undoButton = document.getElementById("undo-button");
         let clearButton = document.getElementById("clear-button");
         let quitButton = document.getElementById("quit-button");
 
-        updateShuffleButton(shuffleButton);
-        updateSlideButton(slideButton);
-        updateUndoButton(undoButton);
+        updateShuffleButtonCount(shuffleButton);
+        updateSlideButtonCount(slideButton);
+        updateUndoButtonCount(undoButton);
 
         document.getElementById("timer-widget").textContent = `${timerSetting} min`;
-
-        shuffleButton = document.getElementById("shuffle-button");
-        slideButton = document.getElementById("slide-button");
-        undoButton = document.getElementById("undo-button");
 
         // LISTEN: Shuffle button
         shuffleButton.addEventListener("click", (e) => {
@@ -375,22 +374,32 @@ function processTileClick(cell, tiles) {
 
 // EVENT: Shuffle button clicked
 function shuffleTiles(tiles) {
-    const r = confirm("Shuffle tiles.");
+    shuffleSetting--;
+    let shuffleButton = document.getElementById("shuffle-button");
+    updateShuffleButtonCount(shuffleButton);
+    if (shuffleSetting == 0) {
+        shuffleButton.disabled = true;
+    }
 }
 
 // EVENT: Slide button clicked
 function slideTiles(tiles) {
-    const r = confirm("Slide tiles.");
-    // for (let r = 0; r < con.numRowsOnBoard; r++) {
-    //     for (let c = 0; c < con.numColsOnBoard; c++) {
-    //         let index = getIndexFromRowCol(r, c);
-    //     }
-    // }
+    slideSetting--;
+    let slideButton = document.getElementById("slide-button");
+    updateSlideButtonCount(slideButton);
+    if (slideSetting == 0) {
+        slideButton.disabled = true;
+    }
 }
 
 // EVENT: Undo button clicked
 function undoLastMove(undo, tiles) {
-    const r = confirm("Undo last move.");
+    undoSetting--;
+    let undoButton = document.getElementById("undo-button");
+    updateUndoButtonCount(undoButton);
+    if (undoSetting == 0) {
+        undoButton.disabled = true;
+    }
 }
 
 // EVENT: Clear all highlights
@@ -408,18 +417,18 @@ function quitGame() {
 }
 
 // UTILITY: Update count on Shuffle button.
-function updateShuffleButton(buttonElement) {
+function updateShuffleButtonCount(buttonElement) {
     // If the number of shuffles is = 1
     if (shuffleSetting == 1) {
         // ... use the singular text, "Shuffle" on the button. 
-        buttonElement.textContent = `${shuffleSetting} Shuffle`;
+        buttonElement.innerText = `${shuffleSetting} Shuffle`;
     } else {
         // ... otherwise use the plural form, "Shuffles".
-        buttonElement.textContent = `${shuffleSetting} Shuffles`;
+        buttonElement.innerText = `${shuffleSetting} Shuffles`;
     }
 }
 // UTILITY: Update count on Slide button.
-function updateSlideButton(buttonElement) {
+function updateSlideButtonCount(buttonElement) {
     if (slideSetting == 1) {
         buttonElement.textContent = `${slideSetting} Slide`;
     } else {
@@ -427,7 +436,7 @@ function updateSlideButton(buttonElement) {
     }
 }
 // UTILITY: Update count on Undo button.
-function updateUndoButton(buttonElement) {
+function updateUndoButtonCount(buttonElement) {
     if (undoSetting == 1) {
         buttonElement.textContent = `${undoSetting} Undo`;
     } else {
