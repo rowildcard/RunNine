@@ -334,6 +334,15 @@ td.buttons-hint {
     vertical-align: middle;
     width: 60px;
 }
+td.buttons-timer {
+    background-color: #fff;
+    border: none;
+    color: #2f3e86;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+    vertical-align: middle;
+}
 
 /* TABLE BUTTONS modifier*/
 table.howto {
