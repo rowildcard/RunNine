@@ -106,15 +106,6 @@ body {
     background-color: #d7f0b4;
     color: #005249;
 }
-
-.button--move:hover:not(:disabled) {
-    background-color: #4d7fbd;
-    color: #f4f9ff;
-}
-.button--move:disabled {
-    background-color: #cccccc;
-    cursor: not-allowed;
-}
 /* QUIT Button modifier */
 .button--quit {
     background-color: #f5b9a9;
