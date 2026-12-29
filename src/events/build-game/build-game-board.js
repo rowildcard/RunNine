@@ -15,6 +15,7 @@ let toggle = document.getElementById('hint-group');
     // In sessionStorage hintSetting is probably being saved as a string and not bool.
     toggle.checked = (hintSetting === true || hintSetting === 'true');
 
+// Tile actions and states.
 let noTileSelected = -1;
 let selectedTileIndex = noTileSelected;    // no tile is currently selected
 let previousCellLocked = false;
@@ -184,26 +185,9 @@ function buildGameBoard(tiles) {
         let clearButton = document.getElementById("clear-button");
         let quitButton = document.getElementById("quit-button");
 
-        // If the number of shuffles is = 1
-        if (shuffleSetting == 1) {
-            // ... use the singular text, "Shuffle" on the button. 
-            shuffleButton.textContent = `${shuffleSetting} Shuffle`;
-        } else {
-            // ... otherwise use the plural form, "Shuffles".
-            shuffleButton.textContent = `${shuffleSetting} Shuffles`;
-        }
-
-        if (slideSetting == 1) {
-            slideButton.textContent = `${slideSetting} Slide`;
-        } else {
-            slideButton.textContent = `${slideSetting} Slides`;
-        }
-
-        if (undoSetting == 1) {
-            undoButton.textContent = `${undoSetting} Undo`;
-        } else {
-            undoButton.textContent = `${undoSetting} Undos`;
-        }
+        updateShuffleButton(shuffleButton);
+        updateSlideButton(slideButton);
+        updateUndoButton(undoButton);
 
         document.getElementById("timer-widget").textContent = `${timerSetting} min`;
 
@@ -423,6 +407,33 @@ function quitGame() {
     }
 }
 
+// UTILITY: Update count on Shuffle button.
+function updateShuffleButton(buttonElement) {
+    // If the number of shuffles is = 1
+    if (shuffleSetting == 1) {
+        // ... use the singular text, "Shuffle" on the button. 
+        buttonElement.textContent = `${shuffleSetting} Shuffle`;
+    } else {
+        // ... otherwise use the plural form, "Shuffles".
+        buttonElement.textContent = `${shuffleSetting} Shuffles`;
+    }
+}
+// UTILITY: Update count on Slide button.
+function updateSlideButton(buttonElement) {
+    if (slideSetting == 1) {
+        buttonElement.textContent = `${slideSetting} Slide`;
+    } else {
+        buttonElement.textContent = `${slideSetting} Slides`;
+    }
+}
+// UTILITY: Update count on Undo button.
+function updateUndoButton(buttonElement) {
+    if (undoSetting == 1) {
+        buttonElement.textContent = `${undoSetting} Undo`;
+    } else {
+        buttonElement.textContent = `${undoSetting} Undos`;
+    }
+}
 // UTILITY: Find hints for a selected tile.
 // - If a blank tile is selected, hints include "What tiles can move here?"
 // - If a valued tile is selected, hints include "Where can this tile move to?"
